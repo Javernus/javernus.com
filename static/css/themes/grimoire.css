@@ -51,7 +51,7 @@
     color-mix(in oklab, var(--accent) 6.5%, var(--surface-2)) 46%,
     color-mix(in oklab, var(--accent) 2%, var(--surface-2)) 60%,
     var(--surface-2) 72%);
-  --ambient: radial-gradient(ellipse 90% 45% at 50% 115%, #ff5a1f30, transparent 70%);
+  --ambient: radial-gradient(ellipse 90vw 45vh at 50% calc(150vmax + 65vh), #ff5a1f30, transparent 70%);
   --window-light: none;
   --motes-opacity: 0.55;
   --motes: url("/img/themes/grimoire/embers.svg") 0 0 / 600px 600px;
@@ -64,15 +64,22 @@
   --shadow: 0 8px 24px -14px #6b422680;
   --card-filter: drop-shadow(0 6px 8px #6b422640);
   --backdrop: url("/img/themes/grimoire/noise.svg") 0 0 / 240px 240px;
-  --ambient: radial-gradient(ellipse at center, transparent 50%, #6b42262e 100%);
+  --ambient: radial-gradient(ellipse 70.71vw 70.71vh at 50% 50%, transparent 50%, #6b42262e 100%);
   --motes-opacity: 0.7;
   --motes: url("/img/themes/grimoire/gold-leaf.svg") 0 0 / 600px 600px;
   --motes-animation: grimoire-fall 110s linear infinite;
-  --window-light: repeating-conic-gradient(from 112deg at -8% -30%, transparent 0, #fff7dc 2deg, transparent 4.5deg 9deg);
+  --window-light: repeating-conic-gradient(from 112deg at calc(150vmax - 58vw) calc(150vmax - 80vh), transparent 0, #fff7dc 2deg, transparent 4.5deg 9deg);
 }
 
-[data-theme="grimoire"]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--ambient); }
-[data-theme="grimoire"] body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--window-light); opacity: 0.32; mask-image: radial-gradient(ellipse 90% 80% at 0 0, #000, transparent 75%); }
+/* Constellation-style 300vmax square centred on the viewport: in Safari only a box overflowing the viewport on every side keeps painting during
+   overscroll and under the iOS toolbar (smaller bleeds get cropped ~8px past the edge). Gradient geometry is in viewport units from the box's
+   top-left, which sits at (50vw - 150vmax, 50vh - 150vmax). */
+[data-theme="grimoire"]::before,
+[data-theme="grimoire"] body::before { content: ""; position: fixed; left: 50%; top: 50%; width: 300vmax; aspect-ratio: 1; translate: -50% -50%; z-index: -1; pointer-events: none; }
+/* The paper grain rides on this layer instead of the body background: Safari fills overscroll with the plain background colour, no images. */
+[data-theme="grimoire"] body { background: var(--bg); }
+[data-theme="grimoire"]::before { background: var(--ambient), var(--backdrop); }
+[data-theme="grimoire"] body::before { background: var(--window-light); opacity: 0.32; mask-image: radial-gradient(ellipse 90vw 80vh at calc(150vmax - 50vw) calc(150vmax - 50vh), #000, transparent 75%); }
 [data-theme="grimoire"] body::after { content: ""; position: fixed; inset: -600px 0; z-index: -1; pointer-events: none; background: var(--motes); opacity: var(--motes-opacity); animation: var(--motes-animation); will-change: translate; }
 @keyframes grimoire-rise { to { translate: 0 -600px; } }
 @keyframes grimoire-fall { 25% { translate: 14px 150px; } 50% { translate: 0 300px; } 75% { translate: -14px 450px; } to { translate: 0 600px; } }
