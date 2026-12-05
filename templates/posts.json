@@ -1,0 +1,13 @@
+[
+{%- for page in pages %}
+  {
+    "url": {{ page.path | json_encode | safe }},
+    "title": {{ page.title | json_encode | safe }},
+    "description": {{ page.description | default(value="") | json_encode | safe }},
+    "date": {{ page.date | json_encode | safe }},
+    "displayDate": {{ page.date | date(format="%-d %B %Y") | json_encode | safe }},
+    "year": {{ page.date | date(format="%Y") | json_encode | safe }},
+    "tags": {{ page.taxonomies.tags | default(value=[]) | json_encode | safe }}
+  }{% if not loop.last %},{% endif %}
+{%- endfor %}
+]

@@ -1,0 +1,27 @@
+{%- set feed_title = config.title -%}
+{%- if term %}{% set feed_title = config.title ~ " - " ~ term.name %}{% elif section and section.title %}{% set feed_title = config.title ~ " - " ~ section.title %}{% endif -%}
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": {{ feed_title | json_encode | safe }},
+  "home_page_url": {% if section %}{{ section.permalink | json_encode | safe }}{% else %}{{ config.base_url | json_encode | safe }}{% endif %},
+  "feed_url": {{ feed_url | json_encode | safe }},
+  "description": {{ config.description | json_encode | safe }},
+  "language": {{ lang | json_encode | safe }},
+  "authors": [{ "name": {{ config.author | json_encode | safe }} }],
+  "items": [
+    {%- for page in pages %}
+    {
+      "id": {{ page.permalink | json_encode | safe }},
+      "url": {{ page.permalink | json_encode | safe }},
+      "title": {{ page.title | json_encode | safe }},
+      {%- if page.description %}
+      "summary": {{ page.description | json_encode | safe }},
+      {%- endif %}
+      "content_html": {{ page.content | json_encode | safe }},
+      "date_published": {{ page.date | date(format="%Y-%m-%dT%H:%M:%S%:z") | json_encode | safe }},
+      "date_modified": {% if page.updated %}{{ page.updated | date(format="%Y-%m-%dT%H:%M:%S%:z") | json_encode | safe }}{% else %}{{ page.date | date(format="%Y-%m-%dT%H:%M:%S%:z") | json_encode | safe }}{% endif %},
+      "tags": {{ page.taxonomies.tags | default(value=[]) | json_encode | safe }}
+    }{% if not loop.last %},{% endif %}
+    {%- endfor %}
+  ]
+}

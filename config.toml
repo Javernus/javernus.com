@@ -1,0 +1,28 @@
+base_url = "https://javernus.com"
+title = "Javernus"
+author = "Jake Jonathans"
+description = "The personal site of Jake Jonathans: interactive maths, worldbuilding, photography and notes."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+taxonomies = [{ name = "tags", feed = true }]
+feed_filenames = ["atom.xml", "rss.xml", "feed.json", "posts.json"]
+
+[markdown]
+smart_punctuation = true
+bottom_footnotes = true
+
+[markdown.highlighting]
+light_theme = "rose-pine-dawn"
+dark_theme = "rose-pine-moon"
+
+[extra]
+email = "info@javernus.com"
+default_theme = "constellation"
+themes = [
+  { id = "constellation", name = "Constellation" },
+  { id = "grimoire", name = "Grimoire" },
+]
+
+[extra.links]
+crystallian = "https://crystallian.pages.dev"

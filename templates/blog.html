@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block head %}
+<script>
+  if (/[?&](tag|year|q|page)=/.test(location.search)) document.documentElement.dataset.filtering = "";
+</script>
+{% endblock head %}
+{% block content %}
+{%- set tags = get_taxonomy(kind="tags", required=false) %}
+<header class="prose blog-header">
+  <h1>{{ section.title }}</h1>
+  {{ section.content | safe }}
+  <div class="button-row">
+    {% <subscribe> %}{% if tags %}{% for term in tags.items %}{{ <tag_feed_links tag={term.name} hidden={true} /> }}{% endfor %}{% endif %}{% </subscribe> %}
+    {%- if paginator.pages %}
+    <button class="button secondary small filters-toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">Filters<span id="filters-count"></span></button>
+    {%- endif %}
+  </div>
+</header>
+{%- if paginator.pages %}
+<div class="blog-layout">
+  <div>
+    <ol class="post-list" id="post-list" data-index="{{ section.path }}posts.json" data-base="{{ section.path }}" data-per-page="{{ paginator.paginate_by }}">
+      {%- for post in paginator.pages %}
+      {{ <post_item post={post} /> }}
+      {%- endfor %}
+    </ol>
+    <p class="muted" id="no-posts" hidden>No posts match these filters.</p>
+    <nav class="pagination" id="pagination" aria-label="Pages"{% if paginator.number_pagers < 2 %} hidden{% endif %}>
+      {%- if paginator.previous %}<a class="eyebrow newer" href="{{ paginator.previous | safe }}" rel="prev">← Newer</a>{% endif %}
+      <span class="muted position">Page {{ paginator.current_index }} of {{ paginator.number_pagers }}</span>
+      {%- if paginator.next %}<a class="eyebrow older" href="{{ paginator.next | safe }}" rel="next">Older →</a>{% endif %}
+    </nav>
+  </div>
+  <aside class="blog-filters" aria-label="Filter posts">
+    <div class="filter-panel" id="filter-panel">
+    <input class="post-search" id="post-search" type="search" placeholder="Search posts" aria-label="Search posts" autocomplete="off">
+    {%- if tags and tags.items %}
+    <div class="filter-group">
+      <p class="subscribe-label">Tags</p>
+      <div class="chips">
+        {%- for term in tags.items %}
+        <button class="chip" type="button" data-filter="tag" data-value="{{ term.name }}" aria-pressed="false">{{ term.name }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endif %}
+    <div class="filter-group">
+      <p class="subscribe-label">Years</p>
+      <div class="chips">
+        {%- set_global last_year = "" %}
+        {%- for post in section.pages %}
+        {%- set year = post.date | date(format="%Y") %}
+        {%- if year != last_year %}
+        <button class="chip" type="button" data-filter="year" data-value="{{ year }}" aria-pressed="false">{{ year }}</button>
+        {%- endif %}
+        {%- set_global last_year = year %}
+        {%- endfor %}
+      </div>
+    </div>
+    <p class="muted filter-status" id="filter-status" aria-live="polite"></p>
+    <button class="clear-filters" id="clear-filters" type="button" hidden>Clear filters</button>
+    </div>
+  </aside>
+</div>
+<template id="post-template"><li><time class="eyebrow"></time><h2><a></a></h2><p class="muted"></p><ul class="tag-list"></ul></li></template>
+<script type="module" src="{{ get_url(path='js/blog-filters.js', cachebust=true) }}"></script>
+{%- else %}
+<p class="muted">No posts yet.</p>
+{%- endif %}
+{% endblock content %}

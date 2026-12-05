@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block head %}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Person", "name": {{ config.author | json_encode | safe }}, "alternateName": {{ config.title | json_encode | safe }}, "url": {{ config.base_url | json_encode | safe }}, "sameAs": [{{ config.extra.links.crystallian | json_encode | safe }}]}
+</script>
+{% endblock head %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Jake Jonathans</p>
+    <h1>Javernus</h1>
+    <p class="subtitle">Maths you can poke, worlds <span class="gradient-text">under construction.</span></p>
+    <p class="lead">Software developer from the Netherlands, charting whatever won't leave my head: interactive maths, the world I'm writing, and the odd photo.</p>
+    <div class="button-row">
+      {% <button href={get_url(path='/lab/', trailing_slash=true)}> %}Explore the lab{% </button> %}
+      {% <button href={get_url(path='/about/', trailing_slash=true)} variant="secondary"> %}About me{% </button> %}
+    </div>
+  </div>
+  <div class="hero-art">{% include "partials/logo.html" %}</div>
+</section>
+
+<section class="section">
+  <h2>Lab</h2>
+  <div class="grid">
+    {%- set lab = get_section(path="lab/_index.md") %}
+    {%- for experiment in lab.pages %}
+    {{ <project_card project={experiment} /> }}
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2>Play</h2>
+  <article class="card feature">
+    <div class="card-image"><img src="{{ get_url(path='img/ex-nihilo.webp') }}" width="1600" height="840" alt="" loading="lazy"></div>
+    <div>
+      <span class="badge">Playable</span>
+      <h3><a class="stretched" href="https://ex-nihilo.javernus.com">Ex Nihilo</a></h3>
+      <p class="muted">A cooperative card game for 2 to 5 players, right in your browser. You see every hand but your own, so you lean on your friends' hints to play the right card at the right time.</p>
+    </div>
+  </article>
+</section>
+
+<section class="section">
+  <h2>Also here</h2>
+  <div class="grid">
+    <article class="card">
+      <h3><a class="stretched" href="{{ get_url(path='/writing/', trailing_slash=true) }}">Writing</a></h3>
+      <p class="muted">Ke'ith, a world where magic is what's left when the flow stands still. Notes from a book in progress.</p>
+    </article>
+    <article class="card">
+      <h3><a class="stretched" href="{{ get_url(path='/photography/', trailing_slash=true) }}">Photography</a></h3>
+      <p class="muted">Birds that sat still just long enough, and skies worth stopping for.</p>
+    </article>
+  </div>
+</section>
+
+{%- set blog = get_section(path="blog/_index.md") %}
+{%- if blog.pages | length >= 3 %}
+<section class="section">
+  <h2>Latest posts</h2>
+  <div class="grid latest-posts">
+    {%- for post in blog.pages[:3] %}
+    {{ <post_card post={post} /> }}
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="section">
+  <h2>Elsewhere</h2>
+  <div class="grid">
+    <article class="card">
+      <span class="badge">Studio</span>
+      <h3><a class="stretched" href="{{ config.extra.links.crystallian }}">Crystallian</a></h3>
+      <p class="muted">My one-person games and software studio. Games, tools, and software for hire.</p>
+    </article>
+    <article class="card">
+      <span class="badge">Coming later</span>
+      <h3>Jake Jonathans</h3>
+      <p class="muted">An author site for the books, once there's a book to put on it.</p>
+    </article>
+  </div>
+</section>
+{% endblock content %}

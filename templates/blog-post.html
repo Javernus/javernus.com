@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="prose">
+  <p class="eyebrow"><time datetime="{{ page.date }}">{{ page.date | date(format="%-d %B %Y") }}</time> · {{ page.reading_time }} min read</p>
+  <h1>{{ page.title }}</h1>
+  {%- if page.description %}<p class="lead muted">{{ page.description }}</p>{% endif %}
+  {%- if page.taxonomies.tags %}{{ <tag_list tags={page.taxonomies.tags} /> }}{% endif %}
+  <div class="content">{{ page.content | safe }}</div>
+  <nav class="post-nav" aria-label="More posts">
+    <div class="post-nav-adjacent">
+      {%- if page.lower %}
+      <a class="post-nav-link" href="{{ page.lower.permalink | safe }}" rel="next"><span class="eyebrow">← Newer</span>{{ page.lower.title }}</a>
+      {%- endif %}
+      {%- if page.higher %}
+      <a class="post-nav-link older" href="{{ page.higher.permalink | safe }}" rel="prev"><span class="eyebrow">Older →</span>{{ page.higher.title }}</a>
+      {%- endif %}
+    </div>
+    <div class="button-row">
+      {% <subscribe> %}{% for tag in page.taxonomies.tags | default(value=[]) %}{{ <tag_feed_links tag={tag} /> }}{% endfor %}{% </subscribe> %}
+      {% <button href={get_url(path='/blog/', trailing_slash=true)} variant="secondary" size="small"> %}All posts{% </button> %}
+    </div>
+  </nav>
+</article>
+{% endblock content %}

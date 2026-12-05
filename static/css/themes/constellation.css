@@ -1,0 +1,135 @@
+:root[data-theme="constellation"] {
+  --bg: light-dark(#f6f1e4, #05070f);
+  --surface: light-dark(#fffaf0, #0b1122);
+  --surface-2: light-dark(#ece4d0, #121a33);
+  --border: light-dark(#1b2a4a40, #2a3a66);
+  --text: light-dark(#1b2a4a, #e6ecff);
+  --text-muted: light-dark(#56627e, #93a0c4);
+  --accent: light-dark(#b0501a, #ffd37a);
+  --accent-2: light-dark(#8a3d0f, #ffb347);
+  --highlight: light-dark(#2c4f9e, #7aa2ff);
+  --mark: var(--highlight);
+  --mark-on: "✦";
+  --mark-off: "✧";
+  --logo-mark: var(--accent);
+  --logo-shadow: light-dark(#1b2a4a, #2a3a66);
+
+  --font-body: "Atkinson Hyperlegible Next", var(--font-sans);
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Doto", var(--font-mono);
+  --font-display-small: "IBM Plex Mono", var(--font-mono);
+  --font-label: "IBM Plex Mono", var(--font-mono);
+  --font-wordmark: "Doto", var(--font-mono);
+  --heading-weight: 800;
+  --heading-tracking: 0.02em;
+  --heading-small-weight: 600;
+  --heading-small-tracking: 0.08em;
+  --heading-small-case: uppercase;
+  --wordmark-weight: 900;
+  --wordmark-tracking: 0.02em;
+  --wordmark-case: none;
+
+  --step-1: 1.15rem;
+  --step-4: clamp(2.8rem, 2rem + 4.5vw, 5.6rem);
+
+  --line: 1px solid var(--border);
+  --shadow: 0 0 0 1px var(--border);
+  --card-border: 0;
+  --card-ornament-inset: -8px;
+  --accent-gradient: linear-gradient(90deg, var(--accent), var(--highlight));
+  --plate-bg: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--highlight) 18%, transparent), transparent 70%), var(--surface-2);
+  --pole-y: 7vh;
+  --sky-period: 1200s;
+  --sky-timing: steps(1192);
+  --star-opacity: 1;
+  --grid-strength: 22%;
+  --grid-ink: color-mix(in srgb, var(--highlight) var(--grid-strength), transparent);
+  --card-alpha: 80%;
+  --panel-alpha: 80%;
+  --panel-blur: 3px;
+  --sweep-duration: 1500ms;
+  --star-ink: var(--text);
+  font-synthesis: none;
+}
+:root[data-theme="constellation"][data-scheme="light"] {
+  --heading-weight: 900;
+}
+
+[data-theme="constellation"] body::before,
+[data-theme="constellation"] body::after {
+  content: "";
+  position: fixed;
+  left: 50%;
+  top: var(--pole-y);
+  z-index: -1;
+  width: 300vmax;
+  width: calc(2 * hypot(50vw, 100vh - var(--pole-y)));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  mask-size: 100% 100%;
+}
+[data-theme="constellation"] body::before { background: var(--grid-ink); mask-image: url("/img/themes/constellation/grid.svg"); }
+[data-theme="constellation"] body::after { background: var(--star-ink); mask-image: url("/img/themes/constellation/sky.svg"); opacity: var(--star-opacity); animation: constellation-turn var(--sky-period) var(--sky-timing) infinite; }
+@keyframes constellation-turn { to { rotate: 360deg; } }
+
+[data-theme="constellation"] h1, [data-theme="constellation"] h2, [data-theme="constellation"] .wordmark, [data-theme="constellation"] .card-plate { font-variation-settings: "ROND" 100; }
+[data-theme="constellation"] main { counter-reset: star; }
+[data-theme="constellation"] main h2::before { counter-increment: star; content: counter(star, lower-greek); margin-right: 0.4em; font-family: var(--font-body); font-weight: 400; color: var(--highlight); }
+[data-theme="constellation"] .hero .subtitle { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
+[data-theme="constellation"] .eyebrow { font-family: var(--font-label); color: var(--highlight); letter-spacing: 0.16em; }
+[data-theme="constellation"] a { text-decoration-style: dotted; text-decoration-thickness: 1px; }
+[data-theme="constellation"] a:hover { text-decoration-style: solid; }
+[data-theme="constellation"] ::selection { background: var(--highlight); color: var(--bg); }
+[data-theme="constellation"] :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+
+[data-theme="constellation"] .nav a { position: relative; font-family: var(--font-label); font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.1em; }
+[data-theme="constellation"] .nav a[aria-current="page"] { color: var(--accent); }
+[data-theme="constellation"] .nav a[aria-current="page"]::before { content: var(--mark-on); position: absolute; right: calc(100% + 0.4em); }
+
+[data-theme="constellation"] .card { background: color-mix(in srgb, var(--surface) var(--card-alpha), transparent); backdrop-filter: blur(var(--panel-blur)); }
+[data-theme="constellation"] article.prose { position: relative; padding: var(--space-5); background: color-mix(in srgb, var(--surface) var(--panel-alpha), transparent); backdrop-filter: blur(var(--panel-blur)); }
+[data-theme="constellation"] article.prose::before { content: ""; position: absolute; inset: -8px; pointer-events: none; }
+[data-theme="constellation"] :is(.card, article.prose)::before {
+  transition: inset 160ms ease-out;
+  background:
+    linear-gradient(var(--mark), var(--mark)) top left / 14px 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top left / 1px 14px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top right / 14px 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top right / 1px 14px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom left / 14px 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom left / 1px 14px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom right / 14px 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom right / 1px 14px no-repeat;
+}
+[data-theme="constellation"] .card:has(a.stretched:hover) { --mark: var(--accent); }
+[data-theme="constellation"] .card:has(a.stretched:hover)::before { inset: -3px; }
+[data-theme="constellation"] .card a.stretched { color: var(--text); text-decoration: none; }
+[data-theme="constellation"] .card .card-image { border-bottom: 1px solid var(--border); }
+[data-theme="constellation"] .card-plate { font-family: var(--font-display); font-weight: 900; font-size: 7rem; color: var(--accent); }
+[data-theme="constellation"] .badge { color: var(--highlight); background: none; border: 1px solid currentColor; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+[data-theme="constellation"] .callout { border-left: 1px solid var(--accent); background: color-mix(in srgb, var(--surface) 72%, transparent); }
+[data-theme="constellation"] pre { border: 1px solid var(--border); background: var(--surface) !important; }
+
+[data-theme="constellation"] .button {
+  padding: 0.55em 1.3em;
+  font-family: var(--font-label);
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--bg);
+  background: var(--accent);
+}
+[data-theme="constellation"] .button:hover { color: var(--bg); background: var(--accent-2); }
+[data-theme="constellation"] .button:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+[data-theme="constellation"] .button.small { font-size: 0.72rem; padding: 0.45em 1em; letter-spacing: 0.1em; }
+[data-theme="constellation"] .button.secondary { color: var(--text); background: color-mix(in srgb, var(--surface) 60%, transparent); box-shadow: inset 0 0 0 1px var(--highlight); }
+[data-theme="constellation"] .button.secondary:hover { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+[data-theme="constellation"] .site-footer select,
+[data-theme="constellation"] .post-search { border: 1px solid var(--border); background: var(--surface); }
+
+[data-theme="constellation"]::view-transition-new(root) {
+  animation: sweep-open var(--sweep-duration) ease-in-out;
+  mask-image: conic-gradient(from 90deg at 50% var(--pole-y), #000 var(--sweep), transparent 0);
+}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="prose">
+  {%- if page.extra.status %}<p class="eyebrow">{{ page.extra.status }}</p>{% endif %}
+  <h1>{{ page.title }}</h1>
+  {%- if page.description %}<p class="lead muted">{{ page.description }}</p>{% endif %}
+  <div class="content">{{ page.content | safe }}</div>
+</article>
+{% endblock content %}

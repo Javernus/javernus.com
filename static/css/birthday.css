@@ -1,0 +1,34 @@
+:root:not(.js) .birthday { display: none; }
+
+.birthday { display: grid; gap: var(--space-4); margin: var(--space-4) 0 var(--space-5); padding: var(--space-4); background: var(--surface); border: var(--line); border-radius: var(--radius); }
+.birthday p { margin: 0; }
+
+.birthday-sliders { display: grid; grid-template-columns: max-content 1fr 3ch; gap: var(--space-2) var(--space-3); align-items: center; font-family: var(--font-label); font-size: var(--step--1); }
+.birthday-sliders input { width: 100%; margin: 0; accent-color: var(--accent); }
+.birthday-sliders output { font-family: var(--font-mono); text-align: end; }
+
+.birthday .button-row { justify-content: center; }
+.birthday-status { text-align: center; color: var(--text-muted); font-family: var(--font-label); font-size: var(--step--1); }
+
+.birthday-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; font-family: var(--font-label); font-size: var(--step--1); }
+.birthday-legend li { display: flex; align-items: center; gap: var(--space-2); }
+.birthday-legend .day { width: 0.875rem; }
+
+.birthday-calendar { display: grid; grid-template-columns: repeat(var(--columns), 1fr); gap: var(--space-1); width: min(100%, calc(var(--columns) * 1.25rem)); margin-inline: auto; }
+
+.day { display: block; aspect-ratio: 1; background: var(--surface-2); }
+.day[data-count="0"] { outline: 1px solid var(--border); outline-offset: -1px; }
+.day[data-count="1"] { background: color-mix(in oklab, var(--accent) 45%, var(--surface-2)); }
+.day[data-count="2"] { background: var(--accent); }
+.day[data-count="3"] { background: var(--highlight); }
+.day[data-count="4"] { background: var(--accent-2); }
+
+.birthday-graph { display: block; width: 100%; max-width: 34rem; height: auto; margin-inline: auto; }
+.birthday-graph text { font-family: var(--font-label); font-size: 12px; fill: var(--text-muted); }
+.birthday-graph .axis { fill: none; stroke: var(--text-muted); shape-rendering: crispEdges; }
+.birthday-graph .guide { stroke: var(--highlight); stroke-dasharray: 4 4; shape-rendering: crispEdges; }
+.birthday-graph .bound { fill: none; stroke: var(--text-muted); }
+.birthday-graph .bound.lower { stroke-dasharray: 3 3; }
+.birthday-graph .point { fill: var(--accent); shape-rendering: crispEdges; }
+
+.birthday-readout { text-align: center; }

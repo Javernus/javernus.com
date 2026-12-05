@@ -1,0 +1,76 @@
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("/fonts/atkinson-next.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("/fonts/atkinson-next-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/plex-mono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/plex-mono-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Doto"; src: url("/fonts/doto.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Jacquard 24"; src: url("/fonts/jacquard-24.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --measure: 68ch;
+  --page-width: 72rem;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: clamp(1.9rem, 1.5rem + 1.5vw, 2.6rem);
+  --step-4: clamp(2.6rem, 1.8rem + 4vw, 5rem);
+
+  --bg: light-dark(oklab(96.5% 0.003 -0.012), oklab(12% 0.0127 -0.0272));
+  --surface: light-dark(oklab(99% 0.001 -0.004), oklab(16% 0.0169 -0.0363));
+  --surface-2: light-dark(oklab(93% 0.006 -0.022), oklab(22% 0.0171 -0.047));
+  --border: light-dark(oklab(80% 0.012 -0.045), oklab(42% 0.0104 -0.0386));
+  --text: light-dark(oklab(24% 0.012 -0.05), oklab(94% 0 -0.012));
+  --text-muted: light-dark(oklab(44% 0.012 -0.05), oklab(80% 0.0052 -0.0295));
+  --accent: light-dark(oklab(50% 0.095 -0.14), oklab(74% 0.0803 -0.1147));
+  --accent-2: light-dark(oklab(32% 0.03 -0.09), oklab(90% -0.0026 -0.0148));
+
+  --font-body: var(--font-serif);
+  --font-label: var(--font-sans);
+  --heading-weight: 600;
+  --heading-tracking: 0.04em;
+  --heading-small-case: none;
+  --font-wordmark: var(--font-display-small);
+  --wordmark-weight: var(--heading-small-weight);
+  --wordmark-case: var(--heading-small-case);
+  --wordmark-tracking: var(--heading-small-tracking);
+
+  --radius: 0;
+  --border-width: 1px;
+  --border-style: solid;
+  --shadow: 0 12px 32px -12px light-dark(oklab(30% 0.02 -0.08 / 0.25), oklab(0% 0 0 / 0.7));
+
+  --accent-soft: color-mix(in oklab, var(--accent) 16%, transparent);
+  --accent-gradient: linear-gradient(100deg, var(--accent-2), var(--accent) 60%, light-dark(oklab(58% 0.09 -0.16), oklab(62% 0.07 -0.13)));
+  --line: var(--border-width) var(--border-style) var(--border);
+
+  --card-border: var(--line);
+  --card-border-image: none;
+  --card-outline: none;
+  --card-outline-offset: 4px;
+  --card-shadow: none;
+  --card-ornament-inset: -4px;
+  --card-ornament: none;
+
+  --plate-bg: radial-gradient(circle at 50% 60%, var(--accent-soft), transparent 70%), var(--surface-2);
+  --backdrop: none;
+  --mark-on: "◆";
+  --mark-off: "◇";
+
+  color-scheme: light dark;
+}
+
+:root[data-mode="light"] { color-scheme: light; }
+:root[data-mode="dark"] { color-scheme: dark; }

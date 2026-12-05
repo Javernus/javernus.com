@@ -1,0 +1,140 @@
+:root[data-theme="grimoire"] {
+  --bg: light-dark(#f3ead6, #120a0f);
+  --surface: light-dark(#fbf5e6, #1d1016);
+  --surface-2: light-dark(#efe3c8, #2a1820);
+  --border: light-dark(#c9a77a, #6b3a2a);
+  --text: light-dark(#2b1a12, #f1e6d6);
+  --text-muted: light-dark(#6b5640, #bfae98);
+  --accent: light-dark(#9c1c1c, #ff8a3d);
+  --accent-2: light-dark(#8a6416, #e0b050);
+  --highlight: light-dark(#8a6416, #e0b050);
+  --glow: light-dark(#c8902a66, #ff5a1f66);
+  --mark-on: "·";
+  --mark-off: "·";
+  --logo-mark: var(--accent);
+  --logo-shadow: light-dark(#2b1a12, #7a2e14);
+
+  --font-body: var(--font-serif);
+  --font-display: "Jacquard 24", var(--font-serif);
+  --font-display-small: var(--font-serif);
+  --font-label: var(--font-serif);
+  --font-wordmark: "Jacquard 24", var(--font-serif);
+  --heading-weight: 400;
+  --heading-tracking: 0.01em;
+  --heading-small-weight: 700;
+  --heading-small-tracking: 0.06em;
+  --heading-small-case: none;
+  --wordmark-weight: 400;
+  --wordmark-tracking: 0.02em;
+  --wordmark-case: none;
+
+  --step-0: 1.1rem;
+  --step-3: clamp(2.4rem, 2rem + 1.8vw, 3.2rem);
+  --step-4: clamp(3.4rem, 2.4rem + 5vw, 6.8rem);
+
+  --frame-img: url("/img/themes/grimoire/frame-dark.svg");
+  --frame-dim-img: url("/img/themes/grimoire/frame-dim-dark.svg");
+  --fill: light-dark(#9c1c1c, #e0b050);
+  --fill-hover: light-dark(#b8261f, #ff8a3d);
+  --on-fill: light-dark(#fbf5e6, #120a0f);
+  --frame: 10px solid transparent;
+  --line: 1px solid var(--border);
+  --shadow: 0 10px 30px -12px #000a;
+  --card-filter: drop-shadow(0 8px 10px #0009);
+  --card-border: var(--frame);
+  --card-border-image: var(--frame-img) 5 / 10px stretch;
+  --accent-gradient: linear-gradient(90deg, var(--accent-2), var(--accent));
+  --plate-bg: radial-gradient(in oklab circle at 50% 70%,
+    color-mix(in oklab, var(--accent) 22%, var(--surface-2)) 0%,
+    color-mix(in oklab, var(--accent) 19%, var(--surface-2)) 14%,
+    color-mix(in oklab, var(--accent) 13%, var(--surface-2)) 30%,
+    color-mix(in oklab, var(--accent) 6.5%, var(--surface-2)) 46%,
+    color-mix(in oklab, var(--accent) 2%, var(--surface-2)) 60%,
+    var(--surface-2) 72%);
+  --ambient: radial-gradient(ellipse 90% 45% at 50% 115%, #ff5a1f30, transparent 70%);
+  --window-light: none;
+  --motes-opacity: 0.55;
+  --motes: url("/img/themes/grimoire/embers.svg") 0 0 / 600px 600px;
+  --motes-animation: grimoire-rise 60s linear infinite;
+  font-synthesis: none;
+}
+:root[data-theme="grimoire"][data-scheme="light"] {
+  --frame-img: url("/img/themes/grimoire/frame-light.svg");
+  --frame-dim-img: url("/img/themes/grimoire/frame-dim-light.svg");
+  --shadow: 0 8px 24px -14px #6b422680;
+  --card-filter: drop-shadow(0 6px 8px #6b422640);
+  --backdrop: url("/img/themes/grimoire/noise.svg") 0 0 / 240px 240px;
+  --ambient: radial-gradient(ellipse at center, transparent 50%, #6b42262e 100%);
+  --motes-opacity: 0.7;
+  --motes: url("/img/themes/grimoire/gold-leaf.svg") 0 0 / 600px 600px;
+  --motes-animation: grimoire-fall 110s linear infinite;
+  --window-light: repeating-conic-gradient(from 112deg at -8% -30%, transparent 0, #fff7dc 2deg, transparent 4.5deg 9deg);
+}
+
+[data-theme="grimoire"]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--ambient); }
+[data-theme="grimoire"] body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--window-light); opacity: 0.32; mask-image: radial-gradient(ellipse 90% 80% at 0 0, #000, transparent 75%); }
+[data-theme="grimoire"] body::after { content: ""; position: fixed; inset: -600px 0; z-index: -1; pointer-events: none; background: var(--motes); opacity: var(--motes-opacity); animation: var(--motes-animation); will-change: translate; }
+@keyframes grimoire-rise { to { translate: 0 -600px; } }
+@keyframes grimoire-fall { 25% { translate: 14px 150px; } 50% { translate: 0 300px; } 75% { translate: -14px 450px; } to { translate: 0 600px; } }
+
+[data-theme="grimoire"] h1 { color: var(--accent-2); text-shadow: 0 0 24px var(--glow); line-height: 1; }
+[data-theme="grimoire"][data-scheme="light"] h1 { color: var(--accent); }
+[data-theme="grimoire"] h2 { color: var(--text); line-height: 1.05; }
+[data-theme="grimoire"] h3 { font-variant: small-caps; font-size: 1.3rem; }
+[data-theme="grimoire"] .hero .subtitle { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+[data-theme="grimoire"] .eyebrow { font-family: var(--font-serif); font-variant: small-caps; text-transform: lowercase; font-size: 1.05rem; letter-spacing: 0.12em; color: var(--accent-2); }
+[data-theme="grimoire"] article .content > p:first-of-type::first-letter { float: left; margin: 0.06em 0.08em 0 0; font-family: var(--font-display); font-size: 3.7em; line-height: 0.8; color: var(--accent); text-shadow: 0 0 16px var(--glow); }
+[data-theme="grimoire"] a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+[data-theme="grimoire"] a:hover { text-shadow: 0 0 12px var(--glow); }
+[data-theme="grimoire"] ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+[data-theme="grimoire"] :focus-visible { outline: 1px solid var(--accent-2); outline-offset: 4px; }
+[data-theme="grimoire"] hr { height: 10px; border: 0; background: linear-gradient(var(--accent-2), var(--accent-2)) center / 100% 1px no-repeat, linear-gradient(var(--accent-2), var(--accent-2)) center / 10px 10px no-repeat; }
+
+[data-theme="grimoire"] .wordmark { font-size: 2rem; }
+[data-theme="grimoire"] .nav a { position: relative; font-variant: small-caps; text-transform: lowercase; font-size: 1.15rem; letter-spacing: 0.08em; }
+[data-theme="grimoire"] .nav a[aria-current="page"] { color: var(--accent-2); }
+[data-theme="grimoire"] .nav a[aria-current="page"]::before,
+[data-theme="grimoire"] .nav a[aria-current="page"]::after { content: var(--mark-on); position: absolute; color: var(--accent); }
+[data-theme="grimoire"] .nav a[aria-current="page"]::before { right: calc(100% + 0.3em); }
+[data-theme="grimoire"] .nav a[aria-current="page"]::after { left: calc(100% + 0.3em); }
+
+[data-theme="grimoire"] .card { background: var(--surface) padding-box; filter: var(--card-filter); transition: filter 200ms ease, translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+[data-theme="grimoire"][data-scheme="light"] .card:has(a.stretched:hover) { translate: 0 -3px; }
+[data-theme="grimoire"] .card:has(a.stretched:hover) { filter: var(--card-filter) drop-shadow(0 0 14px var(--glow)); }
+[data-theme="grimoire"] .card a.stretched { color: var(--text); text-decoration: none; }
+[data-theme="grimoire"] .card a.stretched:hover { color: var(--accent); }
+[data-theme="grimoire"] .card .card-image { border-bottom: 1px solid var(--border); }
+[data-theme="grimoire"] .card-plate { position: relative; font-family: var(--font-display); font-size: 8rem; color: var(--accent); text-shadow: 0 0 30px var(--glow); }
+[data-theme="grimoire"] .card-plate::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: overlay; background: url("/img/themes/grimoire/dither.svg") 0 0 / 160px 160px; }
+[data-theme="grimoire"] .tier { font-size: 2rem; letter-spacing: 0.05em; color: var(--accent); text-shadow: 0 0 10px var(--glow); }
+[data-theme="grimoire"] .badge { font-family: var(--font-serif); font-variant: small-caps; text-transform: lowercase; letter-spacing: 0.08em; color: var(--accent-2); background: none; border: 1px solid color-mix(in srgb, var(--accent-2) 60%, transparent); }
+[data-theme="grimoire"] .callout { border: var(--frame); border-image: var(--frame-img) 5 / 10px stretch; background: var(--surface) padding-box; font-style: italic; }
+[data-theme="grimoire"] pre { border: var(--frame); border-image: var(--frame-img) 5 / 10px stretch; }
+
+[data-theme="grimoire"] .button {
+  padding: 0.45em 1.4em;
+  font-family: var(--font-serif);
+  font-variant: small-caps;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: lowercase;
+  letter-spacing: 0.08em;
+  color: var(--on-fill);
+  border: var(--frame);
+  border-image: var(--frame-img) 5 / 10px stretch;
+  background: var(--fill) padding-box;
+  box-shadow: none;
+}
+[data-theme="grimoire"] .button:hover,
+[data-theme="grimoire"] .button:focus-visible { color: var(--on-fill); background: var(--fill-hover) padding-box; filter: drop-shadow(0 0 8px var(--glow)) drop-shadow(0 0 2px var(--glow)); outline: none; }
+[data-theme="grimoire"] .button.small { padding: 0.25em 1em; font-size: 0.95rem; }
+[data-theme="grimoire"] .button.secondary { color: var(--text-muted); background: transparent padding-box; border-image-source: var(--frame-dim-img); }
+[data-theme="grimoire"] .button.secondary:hover,
+[data-theme="grimoire"] .button.secondary:focus-visible { color: var(--accent); background: transparent padding-box; border-image-source: var(--frame-img); text-shadow: 0 0 12px var(--glow); }
+[data-theme="grimoire"] .site-footer select,
+[data-theme="grimoire"] .post-search { border: 1px solid var(--border); background: var(--surface); }
+
+[data-theme="grimoire"]::view-transition-new(root) {
+  animation: spread-open 1000ms ease-out;
+  mask-image: radial-gradient(circle at var(--reveal-x) var(--reveal-y), #000 var(--spread), transparent calc(var(--spread) + 160px));
+}

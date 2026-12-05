@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ section.title }}</h1>
+<div class="prose">{{ section.content | safe }}</div>
+<div class="grid">
+  {%- for project in section.pages %}
+  {{ <project_card project={project} /> }}
+  {%- endfor %}
+</div>
+{% endblock content %}

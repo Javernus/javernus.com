@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="prose">
+  <h1>{{ page.title }}</h1>
+  {{ page.content | safe }}
+</div>
+<div class="grid section">
+  {%- for photo in page.extra.photos %}
+  <figure class="card">
+    {%- if photo.src is defined %}
+    <div class="card-image"><img src="{{ get_url(path=photo.src) }}" alt="{{ photo.alt | default(value='') }}" loading="lazy"></div>
+    {%- else %}
+    <div class="card-image card-plate" aria-hidden="true">?</div>
+    {%- endif %}
+    <figcaption>
+      <h3>{{ photo.title }}</h3>
+      <p class="muted">{{ photo.caption }}</p>
+    </figcaption>
+  </figure>
+  {%- endfor %}
+</div>
+{% endblock content %}

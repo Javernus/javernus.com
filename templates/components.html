@@ -1,0 +1,72 @@
+{% component project_card(project) %}
+<article class="card">
+  {%- if project.extra.image %}
+  <div class="card-image"><img src="{{ get_url(path=project.extra.image) }}" alt="" loading="lazy"></div>
+  {%- else %}
+  <div class="card-image card-plate" aria-hidden="true">{% if project.extra?.glyph %}{{ project.extra.glyph }}{% else %}{{ project.title[:1] | upper }}{% endif %}</div>
+  {%- endif %}
+  {%- if project.extra?.status %}<span class="badge">{{ project.extra.status }}</span>{% endif %}
+  <h3><a class="stretched" href="{{ project.permalink | safe }}">{{ project.title }}</a></h3>
+  <p class="muted">{{ project.description }}</p>
+</article>
+{% endcomponent project_card %}
+
+{% component tier(level, max=4, label="Level") %}
+<span class="tier" role="img" aria-label="{{ label }} {{ level }} of {{ max }}">{% for i in range(end=max) %}<i{% if i >= level %} class="off"{% endif %}></i>{% endfor %}</span>
+{% endcomponent tier %}
+
+{% component button(href="", mail=false, subject="", variant="primary", size="normal") %}
+<a class="button{% if variant == "secondary" %} secondary{% endif %}{% if size == "small" %} small{% endif %}"{% if href %} href="{{ href }}"{% endif %}{% if mail %} data-mail="{{ subject }}"{% endif %}>{{ body }}</a>
+{% endcomponent button %}
+
+{% component post_item(post) %}
+<li>
+  <time class="eyebrow" datetime="{{ post.date }}">{{ post.date | date(format="%-d %B %Y") }}</time>
+  <h2><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h2>
+  {%- if post.description %}<p class="muted">{{ post.description }}</p>{% endif %}
+  {%- if post.taxonomies.tags %}{{ <tag_list tags={post.taxonomies.tags} /> }}{% endif %}
+</li>
+{% endcomponent post_item %}
+
+{% component post_card(post) %}
+<article class="card">
+  <time class="eyebrow" datetime="{{ post.date }}">{{ post.date | date(format="%-d %B %Y") }}</time>
+  <h3><a class="stretched" href="{{ post.permalink | safe }}">{{ post.title }}</a></h3>
+  {%- if post.description %}<p class="muted">{{ post.description }}</p>{% endif %}
+</article>
+{% endcomponent post_card %}
+
+{% component tag_list(tags) %}
+<ul class="tag-list">
+  {%- for tag in tags %}
+  <li><a class="badge" href="{{ get_url(path='/blog/', trailing_slash=true) }}?tag={{ tag | urlencode }}">{{ tag }}</a></li>
+  {%- endfor %}
+</ul>
+{% endcomponent tag_list %}
+
+{% component feed_links(base) %}
+<ul class="feed-links">
+  <li><a href="feed:{{ base }}rss.xml">RSS</a></li>
+  <li><a href="feed:{{ base }}atom.xml">Atom</a></li>
+  <li><a href="feed:{{ base }}feed.json">JSON Feed</a></li>
+</ul>
+{% endcomponent feed_links %}
+
+{% component tag_feed_links(tag, hidden=false) %}
+<div class="subscribe-group" data-tag="{{ tag }}"{% if hidden %} hidden{% endif %}>
+  <span class="badge">{{ tag }}</span>
+  {{ <feed_links base={get_taxonomy_url(kind='tags', name=tag)} /> }}
+</div>
+{% endcomponent tag_feed_links %}
+
+{% component subscribe() %}
+<button class="button secondary small subscribe" type="button" popovertarget="subscribe-menu"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="1"/><path d="M3 5.5L10 11L17 5.5"/></svg>Subscribe</button>
+<div class="subscribe-menu" id="subscribe-menu" popover>
+  <div class="subscribe-group">
+    <span class="subscribe-label">All posts</span>
+    {{ <feed_links base={get_url(path='/blog/', trailing_slash=true)} /> }}
+  </div>
+  {{ body }}
+  <p class="muted subscribe-hint">Opens in your feed reader app.</p>
+</div>
+{% endcomponent subscribe %}

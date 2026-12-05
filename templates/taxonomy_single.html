@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ config.title }}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ get_url(path='/blog/', trailing_slash=true) }}?tag={{ term.name | urlencode }}">
+  <meta http-equiv="refresh" content="0; url={{ get_url(path='/blog/', trailing_slash=true) }}?tag={{ term.name | urlencode }}">
+</head>
+<body><a href="{{ get_url(path='/blog/', trailing_slash=true) }}?tag={{ term.name | urlencode }}">Continue to the blog</a></body>
+</html>

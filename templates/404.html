@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="not-found">
+  {% include "partials/logo.html" %}
+  <p class="eyebrow">Error 404</p>
+  <h1>Here be dragons</h1>
+  <p class="lead">This page isn't on any chart I've drawn.</p>
+  <div class="button-row">
+    {% <button href={get_url(path='/', trailing_slash=true)}> %}Home{% </button> %}
+    {% <button href={get_url(path='/lab/', trailing_slash=true)} variant="secondary"> %}Lab{% </button> %}
+  </div>
+</section>
+{% endblock content %}

@@ -1,0 +1,21 @@
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/blog/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
+/blog/atom.xml
+  Content-Type: application/atom+xml; charset=utf-8
+
+/blog/feed.json
+  Content-Type: application/feed+json; charset=utf-8
+
+/tags/:tag/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
+/tags/:tag/atom.xml
+  Content-Type: application/atom+xml; charset=utf-8
+
+/tags/:tag/feed.json
+  Content-Type: application/feed+json; charset=utf-8
