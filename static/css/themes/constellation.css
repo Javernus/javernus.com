@@ -38,7 +38,7 @@
   --card-ornament-inset: -8px;
   --accent-gradient: linear-gradient(90deg, var(--accent), var(--highlight));
   --plate-bg: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--highlight) 18%, transparent), transparent 70%), var(--surface-2);
-  --pole-y: 7vh;
+  --pole-y: calc(2 * var(--space-4) + 2.2 * var(--step-1)); /* header padding + 2.2em logo: the header's bottom edge */
   --sky-period: 1200s;
   --sky-timing: steps(1192);
   --star-opacity: 1;
