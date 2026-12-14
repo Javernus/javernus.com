@@ -1,3 +1,5 @@
+const { default: katex } = await import("https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.mjs").catch(() => ({}));
+
 const days = document.getElementById("days");
 const people = document.getElementById("people");
 const daysOutput = document.getElementById("days-output");
@@ -101,7 +103,8 @@ const renderGraph = (dayCount, peopleCount) => {
   set(lowerBound, { d: boundPath(0.632, dayCount) });
   set(peopleLine, { x1: x(peopleCount), x2: x(peopleCount) });
   const percent = averages[peopleCount - 1].toFixed(2);
-  readout.innerHTML = `<math><mi>P</mi><mo stretchy="false">(</mo><mn>${peopleCount}</mn><mo>,</mo><mn>${dayCount}</mn><mo stretchy="false">)</mo><mo>=</mo><mn>${percent}</mn><mo>%</mo></math>`;
+  if (katex) katex.render(`P(${peopleCount}, ${dayCount}) = ${percent}\\%`, readout);
+  else readout.textContent = `P(${peopleCount}, ${dayCount}) = ${percent}%`;
   graph.setAttribute("aria-label", `Simulated chance of a shared birthday for 1 to ${maxPeople} people over ${dayCount} days, averaged over ${runs} ${runs === 1 ? "update" : "updates"}. With ${peopleCount} people it is ${percent}%.`);
 };
 

@@ -1,25 +1,27 @@
 +++
 title = "The Birthday Problem"
-description = "How many people does it take before two of them share a birthday? Fewer than you might think."
+description = "What is the probability that two people in a room share a birthday?"
 weight = 1
 
 [extra]
 glyph = "23"
 styles = ["css/birthday.css"]
-scripts = ["js/birthday.js"]
+scripts = ["js/birthday.js", "js/math.js"]
 +++
 
-The birthday problem is a famous probability puzzle: how likely is it that two people in a room share a birthday?
+The Birthday Problem[^paradox] describes the mathematics behind the probability of a collision (i.e. two people sharing a birthday) when randomly sampling $q$ samples from $N$ options. This is notated as $P(q, N)$. Let's have a look at its visualisation.
 
-More generally, you can ask how likely a collision is when you randomly draw <math><mi>q</mi></math> samples from <math><mi>N</mi></math> options. We write this as <math><mi>P</mi><mo stretchy="false">(</mo><mi>q</mi><mo>,</mo><mi>N</mi><mo stretchy="false">)</mo></math>. This page visualises it.
+[^paradox]: The Birthday Problem is sometimes also called a paradox, but there is nothing paradoxical about the mathematics. It is just counter-intuitive.
 
-## The simulation
+## Visualising Birthdays
 
-The first slider sets the number of options, or days, <math><mi>N</mi></math>. It defaults to 365 for obvious reasons. The second sets the number of people, or samples, <math><mi>q</mi></math>, which can't exceed <math><mi>N</mi></math>. It defaults to 23, which gives roughly a 50% chance of a collision for <math><mi>N</mi><mo>=</mo><mn>365</mn></math>.
+A visualisation of the Birthday Problem requires two inputs: $q$ and $N$. These, we can colloquially call the *number of people* ($q$) and the *number of days in the year* ($N$). These default to $23$ and $365$, leading to an average of approximately $50%$.
 
-Reset clears the graph, Update draws new samples and Super update does so 100 times.
+The visualisation simulates the Birthday Problem, generating birthdays for $q$ people on an (imaginary) $N$ day-year. The squares each represent a day, and its colour determines whether how many people's birthdays are on that day.
 
-The calendar has one square per day, coloured by how many people have their birthday on that day.
+The graph is slightly different: it doesn't only simulate the percentage for the selected $q$, but for all $q \in [1,50]$. This is what the x-axis represents. The y-axis then represents the chance of having two people share a birthday.
+
+Using the **Update** button, you can run another simulation, and the visualisation will show the average of all simulations. Using **Super Update**, $100$ simulations are executed and the graph approaches a smooth curve. The **Reset** button clears the previous runs.
 
 <noscript>
 <p class="callout">The interactive simulation needs JavaScript.</p>
@@ -52,12 +54,6 @@ The calendar has one square per day, coloured by how many people have their birt
 <p id="readout" class="birthday-readout" aria-live="polite"></p>
 </div>
 
-Each update samples <math><mi>q</mi></math> birthdays over <math><mi>N</mi></math> days, 100 times for every <math><mi>q</mi></math> from 1 to 50, and plots the percentage of samples with a collision. Subsequent updates are averaged into the graph; Reset or changing the number of days starts afresh.
-
 ## Bounds
 
-The two curves in the graph bound the probability of a collision:
-
-<math display="block"><mn>0.632</mn><mfrac><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>N</mi></mrow></mfrac><mo>≤</mo><mi>P</mi><mo stretchy="false">(</mo><mi>q</mi><mo>,</mo><mi>N</mi><mo stretchy="false">)</mo><mo>≤</mo><mfrac><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>N</mi></mrow></mfrac></math>
-
-The lower bound holds for <math><mi>q</mi><mo>≤</mo><msqrt><mn>2</mn><mi>N</mi></msqrt></math>, so together they pin down the probability whenever <math><mi>q</mi></math> is small compared to <math><mi>N</mi></math>. That makes them useful in cryptography, where <math><mi>N</mi></math> is often <math><msup><mn>2</mn><mn>64</mn></msup></math> or larger.
+There are two bounds highlighted in the graph: $y = \frac{q(q - 1)}{2N}$ and $y = 0.632 \frac{q(q - 1)}{2N}$. These boundaries hold when $q$ is small relative to $N$, up to around $q \le \sqrt{2N}$. This is useful in cryptography, where $N$ is usually northward of $2^{64}$.

@@ -18,10 +18,12 @@
 
 .day { display: block; aspect-ratio: 1; background: var(--surface-2); }
 .day[data-count="0"] { outline: 1px solid var(--border); outline-offset: -1px; }
-.day[data-count="1"] { background: color-mix(in oklab, var(--accent) 45%, var(--surface-2)); }
-.day[data-count="2"] { background: var(--accent); }
-.day[data-count="3"] { background: var(--highlight); }
-.day[data-count="4"] { background: var(--accent-2); }
+.birthday { --day-2: var(--accent); --day-3: light-dark(color-mix(in oklab, var(--accent), var(--accent-3)), var(--accent-2)); --day-4: var(--accent-3); }
+[data-theme="grimoire"] .birthday { --day-2: var(--accent-2); --day-3: var(--accent); }
+.day[data-count="1"] { background: color-mix(in oklab, var(--day-2) 45%, var(--surface-2)); }
+.day[data-count="2"] { background: var(--day-2); }
+.day[data-count="3"] { background: var(--day-3); }
+.day[data-count="4"] { background: var(--day-4); }
 
 .birthday-graph { display: block; width: 100%; max-width: 34rem; height: auto; margin-inline: auto; }
 .birthday-graph text { font-family: var(--font-label); font-size: 12px; fill: var(--text-muted); }

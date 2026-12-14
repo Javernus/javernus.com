@@ -1,18 +1,19 @@
 :root[data-theme="grimoire"] {
-  --bg: light-dark(#f3ead6, #120a0f);
-  --surface: light-dark(#fbf5e6, #1d1016);
-  --surface-2: light-dark(#efe3c8, #2a1820);
-  --border: light-dark(#c9a77a, #6b3a2a);
-  --text: light-dark(#2b1a12, #f1e6d6);
-  --text-muted: light-dark(#6b5640, #bfae98);
-  --accent: light-dark(#9c1c1c, #ff8a3d);
-  --accent-2: light-dark(#8a6416, #e0b050);
-  --highlight: light-dark(#8a6416, #e0b050);
-  --glow: light-dark(#c8902a66, #ff5a1f66);
+  --bg: light-dark(oklab(93.9% 0.0017 0.0282), oklab(15.8% 0.0161 -0.0055));
+  --surface: light-dark(oklab(97.1% 0.0005 0.0208), oklab(19.3% 0.024 -0.0041));
+  --surface-2: light-dark(oklab(91.8% 0.0021 0.038), oklab(23.6% 0.0314 -0.0047));
+  --border: light-dark(oklab(74.8% 0.0197 0.0694), oklab(40.6% 0.0579 0.0465));
+  --text: light-dark(oklab(23.8% 0.0216 0.0223), oklab(92.9% 0.0053 0.0239));
+  --text-muted: light-dark(oklab(46.8% 0.0165 0.0402), oklab(75.9% 0.0098 0.0349));
+  --accent: light-dark(oklab(45% 0.1458 0.0739), oklab(75% 0.106 0.1288));
+  --accent-2: light-dark(oklab(52.9% 0.0175 0.0999), oklab(78.3% 0.0169 0.1247));
+  --highlight: var(--accent-2);
+  --accent-3: light-dark(oklab(40.5% 0.13 0.062), oklab(68.2% 0.1668 0.1289));
+  --glow: light-dark(oklab(69.1% 0.0281 0.1273 / 0.4), color-mix(in oklab, var(--accent-3) 40%, transparent));
   --mark-on: "·";
   --mark-off: "·";
   --logo-mark: var(--accent);
-  --logo-shadow: light-dark(#2b1a12, #7a2e14);
+  --logo-shadow: light-dark(var(--text), oklab(40.7% 0.0883 0.07));
 
   --font-body: var(--font-serif);
   --font-display: "Jacquard 24", var(--font-serif);
@@ -34,13 +35,13 @@
 
   --frame-img: url("/img/themes/grimoire/frame-dark.svg");
   --frame-dim-img: url("/img/themes/grimoire/frame-dim-dark.svg");
-  --fill: light-dark(#9c1c1c, #e0b050);
-  --fill-hover: light-dark(#b8261f, #ff8a3d);
-  --on-fill: light-dark(#fbf5e6, #120a0f);
+  --fill: light-dark(var(--accent), var(--accent-2));
+  --fill-hover: light-dark(oklab(51.1% 0.1608 0.0872), var(--accent));
+  --on-fill: light-dark(var(--surface), var(--bg));
   --frame: 10px solid transparent;
   --line: 1px solid var(--border);
-  --shadow: 0 10px 30px -12px #000a;
-  --card-filter: drop-shadow(0 8px 10px #0009);
+  --shadow: 0 10px 30px -12px oklab(0% 0 0 / 0.67);
+  --card-filter: drop-shadow(0 8px 10px oklab(0% 0 0 / 0.6));
   --card-border: var(--frame);
   --card-border-image: var(--frame-img) 5 / 10px stretch;
   --accent-gradient: linear-gradient(90deg, var(--accent-2), var(--accent));
@@ -51,7 +52,7 @@
     color-mix(in oklab, var(--accent) 6.5%, var(--surface-2)) 46%,
     color-mix(in oklab, var(--accent) 2%, var(--surface-2)) 60%,
     var(--surface-2) 72%);
-  --ambient: radial-gradient(ellipse 90vw 45vh at 50% calc(150vmax + 65vh), #ff5a1f30, transparent 70%);
+  --ambient: radial-gradient(ellipse 90vw 45vh at 50% calc(150vmax + 65vh), color-mix(in oklab, var(--accent-3) 19%, transparent), transparent 70%);
   --window-light: none;
   --motes-opacity: 0.55;
   --motes: url("/img/themes/grimoire/embers.svg") 0 0 / 600px 600px;
@@ -61,14 +62,14 @@
 :root[data-theme="grimoire"][data-scheme="light"] {
   --frame-img: url("/img/themes/grimoire/frame-light.svg");
   --frame-dim-img: url("/img/themes/grimoire/frame-dim-light.svg");
-  --shadow: 0 8px 24px -14px #6b422680;
-  --card-filter: drop-shadow(0 6px 8px #6b422640);
+  --shadow: 0 8px 24px -14px oklab(42.1% 0.0415 0.0569 / 0.5);
+  --card-filter: drop-shadow(0 6px 8px oklab(42.1% 0.0415 0.0569 / 0.25));
   --backdrop: url("/img/themes/grimoire/noise.svg") 0 0 / 240px 240px;
-  --ambient: radial-gradient(ellipse 70.71vw 70.71vh at 50% 50%, transparent 50%, #6b42262e 100%);
+  --ambient: radial-gradient(ellipse 70.71vw 70.71vh at 50% 50%, transparent 50%, oklab(42.1% 0.0415 0.0569 / 0.18) 100%);
   --motes-opacity: 0.7;
   --motes: url("/img/themes/grimoire/gold-leaf.svg") 0 0 / 600px 600px;
   --motes-animation: grimoire-fall 110s linear infinite;
-  --window-light: repeating-conic-gradient(from 112deg at calc(150vmax - 58vw) calc(150vmax - 80vh), transparent 0, #fff7dc 2deg, transparent 4.5deg 9deg);
+  --window-light: repeating-conic-gradient(from 112deg at calc(150vmax - 58vw) calc(150vmax - 80vh), transparent 0, oklab(97.5% -0.0021 0.0362) 2deg, transparent 4.5deg 9deg);
 }
 
 /* Constellation-style 300vmax square centred on the viewport: in Safari only a box overflowing the viewport on every side keeps painting during
@@ -79,7 +80,7 @@
 /* The paper grain rides on this layer instead of the body background: Safari fills overscroll with the plain background colour, no images. */
 [data-theme="grimoire"] body { background: var(--bg); }
 [data-theme="grimoire"]::before { background: var(--ambient), var(--backdrop); }
-[data-theme="grimoire"] body::before { background: var(--window-light); opacity: 0.32; mask-image: radial-gradient(ellipse 90vw 80vh at calc(150vmax - 50vw) calc(150vmax - 50vh), #000, transparent 75%); }
+[data-theme="grimoire"] body::before { background: var(--window-light); opacity: 0.32; mask-image: radial-gradient(ellipse 90vw 80vh at calc(150vmax - 50vw) calc(150vmax - 50vh), oklab(0% 0 0), transparent 75%); }
 [data-theme="grimoire"] body::after { content: ""; position: fixed; inset: -600px 0; z-index: -1; pointer-events: none; background: var(--motes); opacity: var(--motes-opacity); animation: var(--motes-animation); will-change: translate; }
 @keyframes grimoire-rise { to { translate: 0 -600px; } }
 @keyframes grimoire-fall { 25% { translate: 14px 150px; } 50% { translate: 0 300px; } 75% { translate: -14px 450px; } to { translate: 0 600px; } }
@@ -101,7 +102,7 @@
 [data-theme="grimoire"] .nav a { position: relative; font-variant: small-caps; text-transform: lowercase; font-size: 1.15rem; letter-spacing: 0.08em; }
 [data-theme="grimoire"] .nav a[aria-current="page"] { color: var(--accent-2); }
 [data-theme="grimoire"] .nav a[aria-current="page"]::before,
-[data-theme="grimoire"] .nav a[aria-current="page"]::after { content: var(--mark-on); position: absolute; color: var(--accent); }
+[data-theme="grimoire"] .nav a[aria-current="page"]::after { content: var(--mark-on); position: absolute; color: var(--accent); translate: 0 0.1em; /* · sits high; centre it on the small caps */ }
 [data-theme="grimoire"] .nav a[aria-current="page"]::before { right: calc(100% + 0.3em); }
 [data-theme="grimoire"] .nav a[aria-current="page"]::after { left: calc(100% + 0.3em); }
 
@@ -143,5 +144,5 @@
 
 [data-theme="grimoire"]::view-transition-new(root) {
   animation: spread-open 1000ms ease-out;
-  mask-image: radial-gradient(circle at var(--reveal-x) var(--reveal-y), #000 var(--spread), transparent calc(var(--spread) + 160px));
+  mask-image: radial-gradient(circle at var(--reveal-x) var(--reveal-y), oklab(0% 0 0) var(--spread), transparent calc(var(--spread) + 160px));
 }

@@ -1,18 +1,19 @@
 :root[data-theme="constellation"] {
-  --bg: light-dark(#f6f1e4, #05070f);
-  --surface: light-dark(#fffaf0, #0b1122);
-  --surface-2: light-dark(#ece4d0, #121a33);
-  --border: light-dark(#1b2a4a40, #2a3a66);
-  --text: light-dark(#1b2a4a, #e6ecff);
-  --text-muted: light-dark(#56627e, #93a0c4);
-  --accent: light-dark(#b0501a, #ffd37a);
-  --accent-2: light-dark(#8a3d0f, #ffb347);
-  --highlight: light-dark(#2c4f9e, #7aa2ff);
+  --bg: light-dark(oklab(95.8% 0.0002 0.018), oklab(13% -0.0001 -0.0192));
+  --surface: light-dark(oklab(98.6% 0.0013 0.0142), oklab(18.2% -0.0013 -0.0363));
+  --surface-2: light-dark(oklab(92% 0.0006 0.028), oklab(22.5% -0.0011 -0.0501));
+  --border: light-dark(color-mix(in oklab, var(--text) 25%, transparent), oklab(35.8% -0.0038 -0.0792));
+  --text: light-dark(oklab(28.9% -0.0066 -0.0619), oklab(94.4% 0.0009 -0.0264));
+  --text-muted: light-dark(oklab(49.7% -0.0028 -0.0473), oklab(70.8% -0.0006 -0.0548));
+  --accent: light-dark(oklab(54.5% 0.0982 0.1003), oklab(88.7% 0.013 0.1178));
+  --accent-2: light-dark(oklab(45.6% 0.0819 0.0855), oklab(82.1% 0.0457 0.1414));
+  --highlight: light-dark(oklab(44.7% -0.0145 -0.1341), oklab(72.3% -0.0115 -0.1424));
+  --accent-3: light-dark(oklab(45% 0.16 0.04), oklab(74% 0.12 0.1));
   --mark: var(--highlight);
   --mark-on: "✦";
   --mark-off: "✧";
   --logo-mark: var(--accent);
-  --logo-shadow: light-dark(#1b2a4a, #2a3a66);
+  --logo-shadow: light-dark(var(--text), var(--border));
 
   --font-body: "Atkinson Hyperlegible Next", var(--font-sans);
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -85,7 +86,7 @@
 
 [data-theme="constellation"] .nav a { position: relative; font-family: var(--font-label); font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.1em; }
 [data-theme="constellation"] .nav a[aria-current="page"] { color: var(--accent); }
-[data-theme="constellation"] .nav a[aria-current="page"]::before { content: var(--mark-on); position: absolute; right: calc(100% + 0.4em); }
+[data-theme="constellation"] .nav a[aria-current="page"]::before { content: var(--mark-on); position: absolute; right: calc(100% + 0.4em); translate: 0 0.14em; /* ✦ sits high; centre it on the caps */ }
 
 [data-theme="constellation"] .card { background: color-mix(in srgb, var(--surface) var(--card-alpha), transparent); backdrop-filter: blur(var(--panel-blur)); }
 [data-theme="constellation"] article.prose { position: relative; padding: var(--space-5); background: color-mix(in srgb, var(--surface) var(--panel-alpha), transparent); backdrop-filter: blur(var(--panel-blur)); }
@@ -131,5 +132,5 @@
 
 [data-theme="constellation"]::view-transition-new(root) {
   animation: sweep-open var(--sweep-duration) ease-in-out;
-  mask-image: conic-gradient(from 90deg at 50% var(--pole-y), #000 var(--sweep), transparent 0);
+  mask-image: conic-gradient(from 90deg at 50% var(--pole-y), oklab(0% 0 0) var(--sweep), transparent 0);
 }
