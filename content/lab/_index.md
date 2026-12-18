@@ -1,7 +1,7 @@
 +++
 title = "Lab"
-description = "Interactive experiments: maths, graphics and whatever else I wanted to see move."
+description = "I love making things visible, tangible. Have a look!"
 sort_by = "weight"
 +++
 
-Small interactive experiments. Poke at them.
+I love making things visible, tangible. Have a look!

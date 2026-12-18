@@ -1,14 +1,13 @@
 +++
 title = "Privacy"
-description = "What this website does and doesn't do with your data."
+description = "That thing big tech steals from you."
 path = "privacy"
 +++
 
-No cookies, no ads, no cross-site tracking. This website doesn't store personal data about you.
+I don't collect personal data about you. There's no tracking cookies, no ads, nothing happening cross-site. There are a few things I should legally mention:
 
-- **Theme and mode preference.** If you pick a theme or switch between light and dark mode, your choice is stored in your browser's local storage so it sticks between visits. It never leaves your device.
-- **Visitor statistics.** I use [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) for usage numbers, so I can improve this website. This includes visited pages, referring site, browser type and country. I only see aggregates. It does not use cookies or fingerprinting techniques, and does not follow you across sites.
-- **Hosting.** This website is hosted by Cloudflare, which may briefly process technical data, such as your IP address, to deliver pages and fend off abuse.
-- **Email.** If you email me, I use your address and message only to reply, and never share them.
+- **Website preferences:** light and dark mode, as well as the theme switcher, are stored in local storage on your device.
+- **Cloudflare Web Analytics:** I use [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) for usage numbers, so I can improve this website. It tracks visited pages, referring site, browser type and country. Only aggregate data is stored. It does not use cookies or fingerprinting techniques, and does not follow you across sites.
+- **Hosting:** Cloudflare hosts this website, and may briefly process technical data, such as your IP address, to deliver pages and fend off abuse.
 
-Questions about your data? <a data-mail>Email me</a>. You also have the right to lodge a complaint with the Dutch Data Protection Authority ([Autoriteit Persoonsgegevens](https://autoriteitpersoonsgegevens.nl)).
+Questions about your data? <a data-mail>Email me</a>. You also have a right to contact the Dutch Data Protection Authority ([Autoriteit Persoonsgegevens](https://autoriteitpersoonsgegevens.nl)).

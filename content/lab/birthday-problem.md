@@ -24,7 +24,7 @@ The graph is slightly different: it doesn't only simulate the percentage for the
 Using the **Update** button, you can run another simulation, and the visualisation will show the average of all simulations. Using **Super Update**, $100$ simulations are executed and the graph approaches a smooth curve. The **Reset** button clears the previous runs.
 
 <noscript>
-<p class="callout">The interactive simulation needs JavaScript.</p>
+<blockquote><p>The interactive simulation needs JavaScript.</p></blockquote>
 </noscript>
 
 <div class="birthday">

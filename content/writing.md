@@ -1,27 +1,21 @@
 +++
 title = "Writing"
-description = "Ke'ith, the world behind the book I'm writing."
+description = "I love writing, and here, I get to write about writing. Metawriting."
 path = "writing"
 +++
 
-For as long as I can remember, writing has been part of my life. I've made many worlds and many stories within them. Some are just single places, escapes from reality. Others I've turned over for years, collecting and combining thoughts until a story could take place in them.
+I have always liked writing, making words tell stories. Even for my job, I write (code, rather than words, but the effect is similar). I want to share some tidbits of stories I am working on, especially on the the world of Ame, where I am crafting a fantasy world with a deep magical system.
 
-## Ke'ith
+If you want to follow my progress, I will likely create [a dedicated site](jakejonathans.com). Be sure to keep an eye out.
 
-Ke'ith has had the most time of all. I collected thoughts on its magic, politics, history and much, much more before I wrote the first paragraph.
+## Ame
 
-It's a continent where most people live their whole lives in the town they were born in. Its cities govern themselves, each with a craft of its own, and together they're edging towards a scientific revolution.
+Centuries ago, Amelia, a chronicler and researcher, came into the possession of a curious crystal through her husband Tho, the overseer of a mine. Whenever the crystal moved or rotated, the ardent fog inside of the crystal moved in tandem. That night, Amelia did not leave her desk, a desk riddled with tools from her husband. Centuries later, the collected pages of Amelia's research form the foundation of the Order of Ame.
 
-Beneath everything runs *flow*. Where it stops, it crystallises into Ame. With a crystal (and a little silver) you can see the flow, and with enough practice, bend it. The magic is powerful, but it has limits: setting a forest alight should be hard, and changing a person's mind harder still.
+As the history goes, the Order was founded by Tho after the mysterious disappearance of his wife, and was grown in secrecy. In the early days, its main objective was furthering the research of Amelia. Later on, they started engraining themselves in the social structures of towns and cities, gaining influence across the lands.
 
-The calendar counts its years from one woman: *Vae Amelia*, "after Amelia", a chronicler and the first to understand the flow. The Order of Ame has kept her knowledge safe ever since. If you don't notice them, they're doing their job well.
+> Everything on Ame is a work in progress. Keep a look out for blog posts if you want to stay up to date.
 
-<p class="callout">The book doesn't have a title yet. It will, eventually.</p>
+### Ame Tower Defence
 
-## The game
-
-Ke'ith started as a book and became a game too. [Ame TD](https://crystallian.pages.dev/projects/ame-td/) is a tower defence game set in the same world, made at [Crystallian](https://crystallian.pages.dev).
-
-## Elsewhere
-
-Once there's a book to talk about, it'll get its own home at JakeJonathans.com.
+[Ame TD](https://crystallian.pages.dev/projects/ame-td/) (working name) is a game I wanted to create and I chose to loosely relate it to the lore of Ame. It is being developed at [Crystallian](https://crystallian.pages.dev), my company.

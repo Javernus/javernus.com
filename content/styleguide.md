@@ -1,6 +1,6 @@
 +++
 title = "Style guide"
-description = "Javernus's design tokens and components."
+description = "How did you get here?"
 path = "styleguide"
 template = "styleguide.html"
 
@@ -8,4 +8,4 @@ template = "styleguide.html"
 noindex = true
 +++
 
-Every colour, font and shape on this site comes from the tokens in `static/css/tokens.css`. Change a token once and it updates everywhere. Switch themes in the footer.
+This is my personal area to work on buttons, cards and anything UI related. Why are you here?
