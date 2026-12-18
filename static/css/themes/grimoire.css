@@ -116,7 +116,7 @@
 [data-theme="grimoire"] .card-plate::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: overlay; background: url("/img/themes/grimoire/dither.svg") 0 0 / 160px 160px; }
 [data-theme="grimoire"] .tier { font-size: 2rem; letter-spacing: 0.05em; color: var(--accent); text-shadow: 0 0 10px var(--glow); }
 [data-theme="grimoire"] .badge { font-family: var(--font-serif); font-variant: small-caps; text-transform: lowercase; letter-spacing: 0.08em; color: var(--accent-2); background: none; border: 1px solid color-mix(in srgb, var(--accent-2) 60%, transparent); }
-[data-theme="grimoire"] .callout { border: var(--frame); border-image: var(--frame-img) 5 / 10px stretch; background: var(--surface) padding-box; font-style: italic; }
+[data-theme="grimoire"] blockquote { border: var(--frame); border-image: var(--frame-img) 5 / 10px stretch; background: var(--surface) padding-box; font-style: italic; }
 [data-theme="grimoire"] pre { border: var(--frame); border-image: var(--frame-img) 5 / 10px stretch; }
 
 [data-theme="grimoire"] .button {

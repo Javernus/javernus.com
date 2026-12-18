@@ -53,6 +53,11 @@
       if (["light", "dark"].includes(mode)) document.documentElement.dataset.mode = mode;
     } catch {}
     document.documentElement.dataset.scheme = document.documentElement.dataset.mode || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    const syncSky = () => {
+      const skyPeriodSeconds = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sky-period"));
+      if (skyPeriodSeconds) document.documentElement.style.setProperty("--sky-delay", `${-(Date.now() / 1000 % skyPeriodSeconds)}s`);
+    };
+    syncSky();
   </script>
   <noscript><style>:root { color-scheme: dark !important; }</style></noscript>
   {% block head %}{% endblock head %}
@@ -120,6 +125,7 @@
     picker.value = root.dataset.theme;
     const setTheme = (theme) => Promise.allSettled([...document.fonts].map((face) => face.load())).then(() => transition(() => {
       root.dataset.theme = picker.value = theme;
+      syncSky();
       try { localStorage.setItem("theme", theme); } catch {}
     }, picker));
     picker.addEventListener("change", () => setTheme(picker.value));

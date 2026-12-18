@@ -71,7 +71,7 @@
   mask-size: 100% 100%;
 }
 [data-theme="constellation"] body::before { background: var(--grid-ink); mask-image: url("/img/themes/constellation/grid.svg"); }
-[data-theme="constellation"] body::after { background: var(--star-ink); mask-image: url("/img/themes/constellation/sky.svg"); opacity: var(--star-opacity); animation: constellation-turn var(--sky-period) var(--sky-timing) infinite; }
+[data-theme="constellation"] body::after { background: var(--star-ink); mask-image: url("/img/themes/constellation/sky.svg"); opacity: var(--star-opacity); animation: constellation-turn var(--sky-period) var(--sky-timing) var(--sky-delay, 0s) infinite; }
 @keyframes constellation-turn { to { rotate: 360deg; } }
 
 [data-theme="constellation"] h1, [data-theme="constellation"] h2, [data-theme="constellation"] .wordmark, [data-theme="constellation"] .card-plate { font-variation-settings: "ROND" 100; }
@@ -109,7 +109,7 @@
 [data-theme="constellation"] .card .card-image { border-bottom: 1px solid var(--border); }
 [data-theme="constellation"] .card-plate { font-family: var(--font-display); font-weight: 900; font-size: 7rem; color: var(--accent); }
 [data-theme="constellation"] .badge { color: var(--highlight); background: none; border: 1px solid currentColor; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
-[data-theme="constellation"] .callout { border-left: 1px solid var(--accent); background: color-mix(in srgb, var(--surface) 72%, transparent); }
+[data-theme="constellation"] blockquote { border-left: 1px solid var(--accent); background: color-mix(in srgb, var(--surface) 72%, transparent); }
 [data-theme="constellation"] pre { border: 1px solid var(--border); background: var(--surface) !important; }
 
 [data-theme="constellation"] .button {

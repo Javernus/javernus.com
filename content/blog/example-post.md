@@ -31,6 +31,6 @@ fn main() {
 }
 ```
 
-<p class="callout">Callouts work with plain HTML in Markdown.</p>
+> Start a line with `>` to write a blockquote.
 
 [^1]: Footnotes collect at the bottom of the post.
