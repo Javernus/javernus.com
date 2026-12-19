@@ -6,7 +6,7 @@ path = "writing"
 
 I have always liked writing, making words tell stories. Even for my job, I write (code, rather than words, but the effect is similar). I want to share some tidbits of stories I am working on, especially on the the world of Ame, where I am crafting a fantasy world with a deep magical system.
 
-If you want to follow my progress, I will likely create [a dedicated site](jakejonathans.com). Be sure to keep an eye out.
+If you want to follow my progress, I will likely create a dedicated site. Be sure to keep an eye out.
 
 ## Ame
 

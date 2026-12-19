@@ -7,3 +7,64 @@
 .rotor-hint { flex-basis: 100%; margin: 0; font-size: var(--step--1); }
 .rotor-controls[hidden], .rotor-canvas[hidden] { display: none; }
 .rotor-fallback { padding: var(--space-3) var(--space-4); border: var(--line); color: var(--text-muted); }
+
+:root:not(.js) .rotor-figure { display: none; }
+.rotor-figure { --first: var(--accent); --second: var(--highlight, var(--accent-2)); --third: var(--accent-3); --teapot: light-dark(color-mix(in oklab, var(--text) 12%, var(--surface)), var(--text)); display: grid; gap: var(--space-3); margin: var(--space-4) 0; padding: var(--space-4); background: var(--surface); border: var(--line); border-radius: var(--radius); }
+[data-theme="grimoire"] .rotor-figure { --first: var(--accent-2); --second: var(--accent); --third: var(--text); }
+.rotor-figure p { margin: 0; }
+.rotor-figure .button-row { justify-content: center; }
+.rotor-readout, .rotor-pair figcaption { text-align: center; font-family: var(--font-label); font-size: var(--step--1); color: var(--text-muted); }
+
+.rotor-sliders { display: grid; grid-template-columns: max-content 1fr 5ch; gap: var(--space-2) var(--space-3); align-items: center; font-family: var(--font-label); font-size: var(--step--1); }
+.rotor-sliders input { width: 100%; margin: 0; accent-color: var(--accent); }
+.rotor-sliders output { font-family: var(--font-mono); text-align: end; }
+.rotor-choice { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); font-family: var(--font-label); font-size: var(--step--1); }
+.rotor-choice label { display: inline-flex; align-items: center; gap: var(--space-1); cursor: pointer; }
+.rotor-choice input { margin: 0; accent-color: var(--accent); }
+
+.rotor-figure svg, .gimbal-stage { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.rotor-figure svg { display: block; width: 100%; max-width: 34rem; height: auto; margin-inline: auto; overflow: visible; color: var(--text); }
+.rotor-figure svg:focus:not(:focus-visible), .gimbal-stage:focus:not(:focus-visible) { outline: none; }
+.rotor-figure .draggable, .rotor-figure .handle { cursor: grab; touch-action: none; }
+.rotor-figure .draggable:active, .rotor-figure .handle:active { cursor: grabbing; }
+.rotor-figure .handle { outline: none; }
+.rotor-figure .handle-hit { fill: transparent; }
+.rotor-figure .handle-mark { fill: var(--surface); stroke: currentColor; stroke-width: 2; }
+.rotor-figure .handle:focus-visible .handle-mark, .rotor-figure .handle:hover .handle-mark { fill: currentColor; }
+
+.rotor-figure text { font-family: var(--font-label); font-size: 14px; fill: currentColor; }
+.rotor-figure .area-label, .rotor-figure .plane-label { fill: var(--text-muted); }
+.rotor-figure .arrow line, .rotor-figure .arrow polyline { fill: none; stroke: currentColor; stroke-width: 2; }
+.rotor-figure .arrow polygon { fill: currentColor; }
+.rotor-figure .angle polyline, .rotor-figure .orientation polyline { stroke-width: 1.5; }
+.rotor-figure .faded { opacity: 0.45; }
+.rotor-figure .vector, .rotor-figure .vector-a { color: var(--first); }
+.rotor-figure .vector-b, .rotor-figure .parallel, .rotor-figure .halfway { color: var(--second); }
+.rotor-figure .perpendicular-part, .rotor-figure .angle, .rotor-figure .orientation { color: var(--third); }
+.rotor-figure .result { color: var(--text); }
+.rotor-figure .component { stroke: currentColor; stroke-width: 3; stroke-opacity: 0.7; }
+.rotor-figure .grid { stroke: var(--border); }
+.rotor-figure .axis-line { stroke: var(--text-muted); stroke-opacity: 0.6; }
+.rotor-figure .path { fill: none; stroke: var(--text-muted); stroke-opacity: 0.6; stroke-dasharray: 2 4; }
+.rotor-figure .connector { stroke: var(--text-muted); stroke-dasharray: 4 3; }
+.rotor-figure .bivector-area { fill: var(--first); fill-opacity: 0.18; stroke: var(--first); stroke-opacity: 0.5; stroke-dasharray: 4 3; }
+.rotor-figure .plane { fill: var(--first); fill-opacity: 0.1; stroke: var(--first); stroke-opacity: 0.45; }
+.rotor-figure .normal { stroke: var(--third); stroke-width: 2; stroke-dasharray: 2 4; }
+
+.rotor-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-3); }
+.rotor-pair figure { display: grid; gap: var(--space-2); margin: 0; }
+.gimbal-stage { display: grid; width: 100%; max-width: 34rem; aspect-ratio: 1; margin-inline: auto; }
+.gimbal-stage > * { grid-area: 1 / 1; width: 100%; height: 100%; }
+.rotor-figure .gimbal-stage svg { max-width: none; height: 100%; pointer-events: none; }
+.gimbal-stage canvas { display: block; }
+.gimbal-stage .front { z-index: 1; }
+.gimbal-stage .rotor-fallback { align-self: center; height: auto; }
+.rotor-figure .ring { fill: none; stroke-width: 3; }
+.rotor-figure .ring.back { stroke-opacity: 0.35; }
+.rotor-figure .ring-yaw { stroke: var(--first); }
+.rotor-figure .ring-pitch { stroke: var(--second); }
+.rotor-figure .ring-roll { stroke: var(--third); }
+.rotor-figure .locked .ring-yaw, .rotor-figure .locked .ring-roll { stroke-dasharray: 6 4; }
+.rotor-figure .rotor-plane { fill: none; stroke: var(--third); stroke-width: 2; stroke-dasharray: 6 4; }
+.rotor-figure .rotor-plane.back { stroke-opacity: 0.35; }
+.rotor-figure .rotor-plane-fill { fill: var(--third); fill-opacity: 0.1; }

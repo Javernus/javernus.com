@@ -1,6 +1,7 @@
 import { createRenderer } from "./renderer.js";
 import { rotationMatrix, rotorFromAxisAngle } from "./rotor.js";
 import { onThemeChange, readColour } from "./theme-colours.js";
+import { teapot } from "./teapot.js";
 
 const canvas = document.getElementById("rotor-canvas");
 const controls = document.getElementById("rotor-controls");
@@ -10,14 +11,6 @@ const hint = document.getElementById("rotor-hint");
 const fallback = document.getElementById("rotor-fallback");
 const axesHint = hint.textContent;
 const radiansPerMillisecond = Math.PI / 6000;
-
-const loadTeapot = async () => {
-  const response = await fetch(new URL("teapot.bin", import.meta.url));
-  if (!response.ok) throw new Error(`Could not load ${response.url}`);
-  const data = await response.arrayBuffer();
-  const vertexCount = new Uint32Array(data, 0, 1)[0];
-  return { vertices: new Int16Array(data, 4, vertexCount * 6), indices: new Uint16Array(data, 4 + vertexCount * 12) };
-};
 
 const parseVector = (text) => {
   const components = text.replace(/[[\]()]/g, " ").split(/[\s,]+/).filter(Boolean).map(Number);
@@ -114,7 +107,7 @@ if (!gl) {
   showFallback("Your browser can't run WebGL, so the teapot can't be drawn here.");
 } else {
   try {
-    run(createRenderer(gl, await loadTeapot()));
+    run(createRenderer(gl, await teapot));
   } catch {
     showFallback("Couldn't draw the teapot. Try reloading the page.");
   }

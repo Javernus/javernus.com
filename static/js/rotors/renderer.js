@@ -26,7 +26,7 @@ void main() {
   gl_FragColor = vec4(colour * brightness, 1.0);
 }`;
 
-const cameraPosition = [0, 1.4, 3];
+const defaultCameraPosition = [0, 1.4, 3];
 const fieldOfView = Math.PI / 4;
 const axisLength = 1.6;
 const axisPointCount = 160;
@@ -35,10 +35,14 @@ const axisPointSize = 3;
 const cross = ([ax, ay, az], [bx, by, bz]) => [ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx];
 const dot = (a, b) => a.reduce((sum, component, index) => sum + component * b[index], 0);
 
-const lookAtOrigin = (eye) => {
+const cameraAxes = (eye) => {
   const back = normalise(eye);
   const right = normalise(cross([0, 1, 0], back));
-  const up = cross(back, right);
+  return { right, up: cross(back, right), back };
+};
+
+const lookAtOrigin = (eye) => {
+  const { right, up, back } = cameraAxes(eye);
   return [
     right[0], up[0], back[0], 0,
     right[1], up[1], back[1], 0,
@@ -82,7 +86,9 @@ const createBuffer = (gl, target, data) => {
   return buffer;
 };
 
-export const createRenderer = (gl, teapot) => {
+const transform = (matrix, [x, y, z, w]) => [0, 1, 2, 3].map((row) => matrix[row] * x + matrix[4 + row] * y + matrix[8 + row] * z + matrix[12 + row] * w);
+
+export const createRenderer = (gl, teapot, { cameraPosition = defaultCameraPosition } = {}) => {
   const program = link(gl);
   gl.useProgram(program);
   const position = gl.getAttribLocation(program, "position");
@@ -92,12 +98,17 @@ export const createRenderer = (gl, teapot) => {
   const teapotVertices = createBuffer(gl, gl.ARRAY_BUFFER, teapot.vertices);
   const teapotIndices = createBuffer(gl, gl.ELEMENT_ARRAY_BUFFER, teapot.indices);
   const axisPoints = gl.createBuffer();
+  const view = lookAtOrigin(cameraPosition);
+  const axes = cameraAxes(cameraPosition);
+  let projection = perspective(1);
+  let cssSize = [1, 1];
   let colours = { teapot: [1, 1, 1], axis: [1, 0, 0] };
+  let axisVisible = false;
 
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0, 0, 0, 0);
   gl.enableVertexAttribArray(position);
-  gl.uniformMatrix4fv(uniforms.view, false, lookAtOrigin(cameraPosition));
+  gl.uniformMatrix4fv(uniforms.view, false, view);
 
   const drawTeapot = () => {
     gl.bindBuffer(gl.ARRAY_BUFFER, teapotVertices);
@@ -121,23 +132,32 @@ export const createRenderer = (gl, teapot) => {
   return {
     resize(width, height, pixelRatio) {
       gl.viewport(0, 0, width, height);
-      gl.uniformMatrix4fv(uniforms.projection, false, perspective(width / height));
+      projection = perspective(width / height);
+      cssSize = [width / pixelRatio, height / pixelRatio];
+      gl.uniformMatrix4fv(uniforms.projection, false, projection);
       gl.uniform1f(uniforms.pointSize, axisPointSize * pixelRatio);
     },
     setAxis(vector) {
+      axisVisible = Boolean(vector);
+      if (!vector) return;
       const direction = normalise(vector);
       const points = Array.from({ length: axisPointCount }, (_, index) => direction.map((component) => component * axisLength * index / (axisPointCount - 1)));
       gl.bindBuffer(gl.ARRAY_BUFFER, axisPoints);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(points.flat()), gl.STATIC_DRAW);
     },
     setColours(newColours) {
-      colours = newColours;
+      colours = { ...colours, ...newColours };
     },
     draw(modelMatrix) {
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniformMatrix4fv(uniforms.model, false, modelMatrix);
       drawTeapot();
-      drawAxis();
+      if (axisVisible) drawAxis();
+    },
+    axes,
+    project(point) {
+      const [x, y, , w] = transform(projection, transform(view, [...point, 1]));
+      return [(x / w + 1) / 2 * cssSize[0], (1 - y / w) / 2 * cssSize[1], dot(point, axes.back)];
     },
   };
 };
