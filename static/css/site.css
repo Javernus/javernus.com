@@ -66,6 +66,7 @@ article.prose { margin-inline: auto; }
 [data-tooltip] { position: relative; --tooltip-x: -50%; }
 [data-tooltip]::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + var(--space-1)); left: 50%; z-index: 30; translate: var(--tooltip-x) 0.25rem; padding: 0.3em 0.65em; white-space: nowrap; font: 500 var(--step--1) / 1.4 var(--font-sans); letter-spacing: normal; text-transform: none; color: var(--text); background: var(--surface); border: var(--line); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity 120ms ease, translate 120ms ease; }
 [data-tooltip]:hover::after, [data-tooltip]:focus-visible::after { opacity: 1; translate: var(--tooltip-x) 0; transition-delay: 400ms; }
+@media (hover: none) { [data-tooltip]::after { display: none; } }
 .site-header [data-tooltip]::after { bottom: auto; top: calc(100% + var(--space-1)); left: auto; right: 0; --tooltip-x: 0; }
 .mode-toggle .dark-half { fill: light-dark(transparent, currentColor); }
 .mode-toggle .light-half { fill: light-dark(currentColor, transparent); }
