@@ -1,11 +1,16 @@
 :root:not(.js) .colour-figure { display: none; }
-.colour-figure { display: grid; gap: var(--space-3); margin: var(--space-4) 0; padding: var(--space-4); background: var(--surface); border: var(--line); border-radius: var(--radius); }
+.colour-figure { container-type: inline-size; display: grid; gap: var(--space-3); margin: var(--space-4) 0; padding: var(--space-4); background: var(--surface); border: var(--line); border-radius: var(--radius); }
 .colour-figure p { margin: 0; }
 .colour-figure svg { display: block; width: 100%; max-width: 34rem; height: auto; margin-inline: auto; overflow: visible; color: var(--text); }
 
-.colour-sliders { display: grid; grid-template-columns: max-content 1fr 9ch; gap: var(--space-2) var(--space-3); align-items: center; font-family: var(--font-label); font-size: var(--step--1); }
+.colour-sliders { display: grid; grid-template-columns: max-content 1fr 7ch; gap: var(--space-2) var(--space-3); align-items: center; font-family: var(--font-label); font-size: var(--step--1); }
 .colour-sliders input { width: 100%; margin: 0; accent-color: var(--accent); }
 .colour-sliders output { font-family: var(--font-mono); text-align: end; white-space: nowrap; }
+@container (width < 26rem) {
+  .colour-sliders { grid-template-columns: 1fr auto; grid-auto-flow: row dense; }
+  .colour-sliders input { grid-column: 1 / -1; }
+  .colour-sliders output { grid-column: 2; }
+}
 .colour-readout { display: flex; justify-content: center; align-items: center; gap: var(--space-2); font-family: var(--font-label); font-size: var(--step--1); color: var(--text-muted); }
 
 #spectrum-figure { --invisible: color-mix(in oklab, var(--text-muted) 40%, var(--surface)); }

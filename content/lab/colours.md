@@ -5,8 +5,8 @@ weight = 2
 
 [extra]
 glyph = "RGB"
-styles = ["css/colour-spaces.css"]
-scripts = ["js/colour-spaces/spectrum.js", "js/colour-spaces/cones.js", "js/math.js"]
+styles = ["css/colours.css"]
+scripts = ["js/colours/spectrum.js", "js/colours/cones.js", "js/math.js"]
 +++
 
 In this lab, I want to explore colour. We will cover various grounds, from the functioning of our eyes and what light _is_ and _is not_, CIE 1931, to colour spaces and OKLab. Let us paint a picture of colour.

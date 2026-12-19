@@ -9,7 +9,7 @@
 .rotor-fallback { padding: var(--space-3) var(--space-4); border: var(--line); color: var(--text-muted); }
 
 :root:not(.js) .rotor-figure { display: none; }
-.rotor-figure { --first: var(--accent); --second: var(--highlight, var(--accent-2)); --third: var(--accent-3); --teapot: light-dark(color-mix(in oklab, var(--text) 12%, var(--surface)), var(--text)); display: grid; gap: var(--space-3); margin: var(--space-4) 0; padding: var(--space-4); background: var(--surface); border: var(--line); border-radius: var(--radius); }
+.rotor-figure { container-type: inline-size; --first: var(--accent); --second: var(--highlight, var(--accent-2)); --third: var(--accent-3); --teapot: light-dark(color-mix(in oklab, var(--text) 12%, var(--surface)), var(--text)); display: grid; gap: var(--space-3); margin: var(--space-4) 0; padding: var(--space-4); background: var(--surface); border: var(--line); border-radius: var(--radius); }
 [data-theme="grimoire"] .rotor-figure { --first: var(--accent-2); --second: var(--accent); --third: var(--text); }
 .rotor-figure p { margin: 0; }
 .rotor-figure .button-row { justify-content: center; }
@@ -18,6 +18,11 @@
 .rotor-sliders { display: grid; grid-template-columns: max-content 1fr 5ch; gap: var(--space-2) var(--space-3); align-items: center; font-family: var(--font-label); font-size: var(--step--1); }
 .rotor-sliders input { width: 100%; margin: 0; accent-color: var(--accent); }
 .rotor-sliders output { font-family: var(--font-mono); text-align: end; }
+@container (width < 26rem) {
+  .rotor-sliders { grid-template-columns: 1fr auto; grid-auto-flow: row dense; }
+  .rotor-sliders input { grid-column: 1 / -1; }
+  .rotor-sliders output { grid-column: 2; }
+}
 .rotor-choice { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); font-family: var(--font-label); font-size: var(--step--1); }
 .rotor-choice label { display: inline-flex; align-items: center; gap: var(--space-1); cursor: pointer; }
 .rotor-choice input { margin: 0; accent-color: var(--accent); }
@@ -51,7 +56,7 @@
 .rotor-figure .plane { fill: var(--first); fill-opacity: 0.1; stroke: var(--first); stroke-opacity: 0.45; }
 .rotor-figure .normal { stroke: var(--third); stroke-width: 2; stroke-dasharray: 2 4; }
 
-.rotor-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-3); }
+.rotor-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: var(--space-3); }
 .rotor-pair figure { display: grid; gap: var(--space-2); margin: 0; }
 .gimbal-stage { display: grid; width: 100%; max-width: 34rem; aspect-ratio: 1; margin-inline: auto; }
 .gimbal-stage > * { grid-area: 1 / 1; width: 100%; height: 100%; }
