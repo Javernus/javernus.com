@@ -24,7 +24,7 @@
       {{ <post_item post={post} /> }}
       {%- endfor %}
     </ol>
-    <p class="muted" id="no-posts" hidden>No posts match these filters.</p>
+    <p class="muted" id="no-posts" hidden>I don't have any posts that match your filters.</p>
     <nav class="pagination" id="pagination" aria-label="Pages"{% if paginator.number_pagers < 2 %} hidden{% endif %}>
       {%- if paginator.previous %}<a class="eyebrow newer" href="{{ paginator.previous | safe }}" rel="prev">← Newer</a>{% endif %}
       <span class="muted position">Page {{ paginator.current_index }} of {{ paginator.number_pagers }}</span>
@@ -65,6 +65,6 @@
 <template id="post-template"><li><time class="eyebrow"></time><h2><a></a></h2><p class="muted"></p><ul class="tag-list"></ul></li></template>
 <script type="module" src="{{ get_url(path='js/blog-filters.js', cachebust=true) }}"></script>
 {%- else %}
-<p class="muted">No posts yet.</p>
+<p class="muted">Posts coming soon!</p>
 {%- endif %}
 {% endblock content %}

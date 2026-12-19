@@ -1,7 +1,7 @@
 base_url = "https://javernus.com"
 title = "Javernus"
-author = "Jake Jonathans"
-description = "The personal site of Jake Jonathans: interactive maths, worldbuilding, photography and notes."
+author = "Jake Jongejans"
+description = "Jake's personal website"
 default_language = "en"
 compile_sass = false
 build_search_index = false
