@@ -41,7 +41,7 @@
   --plate-bg: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--highlight) 18%, transparent), transparent 70%), var(--surface-2);
   --pole-y: calc(2 * var(--space-4) + 2.2 * var(--step-1)); /* header padding + 2.2em logo: the header's bottom edge */
   --sky-period: 1200s;
-  --sky-timing: steps(1192);
+  --sky-timing: linear;
   --star-opacity: 1;
   --grid-strength: 22%;
   --grid-ink: color-mix(in srgb, var(--highlight) var(--grid-strength), transparent);
