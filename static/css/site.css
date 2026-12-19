@@ -238,6 +238,6 @@ blockquote > :last-child { margin-bottom: 0; }
 @keyframes spread-open { from { --spread: 0px; } to { --spread: 150vmax; } }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
