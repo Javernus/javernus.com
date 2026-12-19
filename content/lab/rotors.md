@@ -4,6 +4,7 @@ description = "Rotation in computer graphics, without fourth dimensions or gimba
 weight = 2
 
 [extra]
+glyph = "->"
 styles = ["css/rotors.css"]
 scripts = ["js/rotors/main.js", "js/math.js", "js/rotors/bivector.js", "js/rotors/plane.js", "js/rotors/quarter.js", "js/rotors/mix.js", "js/rotors/sandwich.js", "js/rotors/gimbal.js"]
 +++

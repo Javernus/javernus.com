@@ -1,0 +1,42 @@
+:root:not(.js) .colour-figure { display: none; }
+.colour-figure { display: grid; gap: var(--space-3); margin: var(--space-4) 0; padding: var(--space-4); background: var(--surface); border: var(--line); border-radius: var(--radius); }
+.colour-figure p { margin: 0; }
+.colour-figure svg { display: block; width: 100%; max-width: 34rem; height: auto; margin-inline: auto; overflow: visible; color: var(--text); }
+
+.colour-sliders { display: grid; grid-template-columns: max-content 1fr 9ch; gap: var(--space-2) var(--space-3); align-items: center; font-family: var(--font-label); font-size: var(--step--1); }
+.colour-sliders input { width: 100%; margin: 0; accent-color: var(--accent); }
+.colour-sliders output { font-family: var(--font-mono); text-align: end; white-space: nowrap; }
+.colour-readout { display: flex; justify-content: center; align-items: center; gap: var(--space-2); font-family: var(--font-label); font-size: var(--step--1); color: var(--text-muted); }
+
+#spectrum-figure { --invisible: color-mix(in oklab, var(--text-muted) 40%, var(--surface)); }
+#spectrum-figure .wave { fill: none; stroke: var(--invisible); stroke-width: 2; stroke-linejoin: round; }
+#spectrum-figure .band { fill: var(--surface-2); stroke: var(--border); }
+#spectrum-figure .band.odd { fill: color-mix(in oklab, var(--text) 10%, var(--surface-2)); }
+#spectrum-figure .band.visible { fill: url(#spectrum-visible); }
+#spectrum-figure .band-label, #spectrum-figure .divider-label { font-family: var(--font-label); font-size: 11px; fill: var(--text-muted); }
+#spectrum-figure .divider-label { font-family: var(--font-mono); font-size: 9px; }
+#spectrum-figure .marker { color: var(--highlight, var(--accent)); }
+#spectrum-figure .marker line { stroke: currentColor; stroke-width: 2; }
+#spectrum-figure .marker polygon { fill: currentColor; }
+
+.colour-choice { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); margin: 0; font-family: var(--font-label); font-size: var(--step--1); }
+.colour-choice label { display: inline-flex; align-items: center; gap: var(--space-1); cursor: pointer; }
+.colour-choice input { margin: 0; accent-color: var(--accent); }
+
+.cones { --long: oklch(0.63 0.2 28); --medium: oklch(0.68 0.17 150); --short: oklch(0.58 0.2 265); }
+.cones input[value="long"] { accent-color: var(--long); }
+.cones input[value="medium"] { accent-color: var(--medium); }
+.cones input[value="short"] { accent-color: var(--short); }
+#cones-figure .cone-long { --cone: var(--long); }
+#cones-figure .cone-medium { --cone: var(--medium); }
+#cones-figure .cone-short { --cone: var(--short); }
+#cones-figure .cone polygon { fill: var(--cone); fill-opacity: 0.12; }
+#cones-figure .cone polyline { fill: none; stroke: var(--cone); stroke-width: 2; stroke-linejoin: round; }
+#cones-figure .cone text { font-family: var(--font-label); font-size: 12px; fill: var(--cone); }
+#cones-figure .cone.off { opacity: 0.3; }
+#cones-figure .cone.off polyline { stroke-dasharray: 4 4; }
+#cones-figure .cone.off polygon { fill-opacity: 0; }
+#cones-figure .baseline { stroke: var(--border); }
+#cones-figure .strip { fill: black; stroke: var(--border); }
+#cones-figure .strip.perceived { fill: url(#cones-perceived); }
+#cones-figure .axis-label { font-family: var(--font-mono); font-size: 9px; fill: var(--text-muted); }
