@@ -136,6 +136,7 @@
 [data-theme="grimoire"] .button:hover,
 [data-theme="grimoire"] .button:focus-visible { color: var(--on-fill); background: var(--fill-hover) padding-box; filter: drop-shadow(0 0 8px var(--glow)) drop-shadow(0 0 2px var(--glow)); outline: none; }
 [data-theme="grimoire"] .button.small { padding: 0.25em 1em; font-size: 0.95rem; }
+[data-theme="grimoire"] .button.icon { padding-inline: 0.45em; }
 [data-theme="grimoire"] .button.secondary { color: var(--text-muted); background: transparent padding-box; border-image-source: var(--frame-dim-img); }
 [data-theme="grimoire"] .button.secondary:hover,
 [data-theme="grimoire"] .button.secondary:focus-visible { color: var(--accent); background: transparent padding-box; border-image-source: var(--frame-img); text-shadow: 0 0 12px var(--glow); }
