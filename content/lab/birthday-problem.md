@@ -1,7 +1,7 @@
 +++
 title = "The Birthday Problem"
 description = "What is the probability that two people in a room share a birthday?"
-weight = 1
+weight = 3
 
 [extra]
 glyph = "23"

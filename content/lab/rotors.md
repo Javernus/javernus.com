@@ -1,7 +1,7 @@
 +++
 title = "Rotors"
 description = "Rotation in computer graphics, without fourth dimensions or gimbal lock."
-weight = 2
+weight = 1
 
 [extra]
 glyph = "->"
