@@ -32,11 +32,14 @@ For these reasons, we should be responsible enough to clean up our code before w
 Consider what comments are: commentary on code. Their primary necessity arises when the code is not clear enough to understand on its own. While there are legitimate cases in which this can happen (see the next section), the first step should always be improving the legibility of our code itself.
 
 1. Make your variable and function names comprehensible;
-2. Avoid crossing abstraction levels within a function;
-3. Keep a logical (and perhaps documented) structure of modules within your code;
-4. Enforce assumptions where possible, e.g. within types.
+2. Write better error handling;
+3. Avoid crossing abstraction levels within a function;
+4. Keep a logical (and perhaps documented) structure of modules within your code;
+5. Enforce assumptions where possible, e.g. within types.
 
-Having comprehensible and self-explanatory naming makes the code itself read like a comment, because everything explains what it is or does. Keeping functions within a given abstraction level allows you to utilise more abstraction-specific functions and terminology, which reduces cognitive load on the programmer, thus reducing the need for comments.
+Having comprehensible and self-explanatory naming makes the code itself read like a comment, because everything explains what it is or does. Better error handling also explains what it does and its context should answer why, rather than e.g. propagating errors without extra thought or mapping it all to a single value.
+
+Another one, which relates to value-oriented programming, is keeping functions within a given abstraction level. It allows you to utilise more abstraction-specific functions and terminology, which reduces cognitive load on the programmer, thus reducing the need for comments. I will write a post on value-oriented programming at some point.
 
 When you keep the module structure of your code (i.e. your directory structure and file naming) logical, namespacing helps provide clarity on what certain functions are and do (e.g. in rust with `use axum::routing::get` being a HTTP router that accepts a GET request).
 
@@ -50,18 +53,21 @@ Every rule with any practical use has its exceptions, as does "Never write comme
 
 - Documentation;
 - Algorithms;
-- Quick patches with the intent of later improvement.
+- Quick patches with the intent of later improvement;
+- Weird business logic.
 
 Documentation should be written, most importantly for externally facing APIs and/or functionality. This allows your users to work with your product more effectively. This will also often include _unavoidable_ or _necessary_ assumptions made about e.g. the input or output of the function.
 
 Algorithms are another exception to the rule: algorithms can get quite complex and need an accompanying explanation on what they do and how they function. If it is a well-known algorithm, a proper function name might suffice. Otherwise, a comment could be as short as linking a paper or article on the algorithm, or an in-depth description when it is a custom algorithm.
 
-Finally, a necessary evil is quick patches, where you do not get enough time to properly handle and polish the code, either due to a time-crunch or a bug that needs to be fixed ASAP. This can also include future work. These are a slippery slope of **later** that can easily lead to **never**, and thus should be treated with the utmost care. They are most often an exception not because of merit, but because of a forced hand.
+A necessary evil is quick patches, where you do not get enough time to properly handle and polish the code, either due to a time-crunch or a bug that needs to be fixed ASAP. This can also include future work. These are a slippery slope of **later** that can easily lead to **never**, and thus should be treated with the utmost care. They are most often an exception not because of merit, but because of a forced hand.
+
+Finally, weird business logic is something you sometimes cannot avoid. Proper documentation of what and why is the only solution to keeping your codebase explainable at this point.
 
 ## Conclusion
 
 Comments are often a side-effect of inadequate code, and become redundant as soon as you refactor your code to reflect its meaning, through better naming, separating abstraction domains and enforcing assumptions.
 
-Notable exceptions where comments are valid are documentation and algorithms.
+Notable exceptions where comments are valid are documentation and algorithms. When encountering weird business logic, they are also unavoidable.
 
 > All my blog posts are written by hand, not by an AI.
