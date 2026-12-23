@@ -86,11 +86,13 @@
 
 [data-theme="constellation"] .nav a { position: relative; font-family: var(--font-label); font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.1em; }
 [data-theme="constellation"] .nav a[aria-current="page"] { color: var(--accent); }
-[data-theme="constellation"] .nav a[aria-current="page"]::before { content: var(--mark-on); position: absolute; right: calc(100% + 0.4em); translate: 0 0.14em; /* ✦ sits high; centre it on the caps */ }
+[data-theme="constellation"] .nav a[aria-current="page"]::before { content: var(--mark-on); position: absolute; translate: calc(-100% - 0.4em) -0.1em; /* ✦ sits low; centre it on the caps */ }
+[data-theme="constellation"] .nav a[aria-current="page"]:hover { color: var(--accent-2); }
 
 [data-theme="constellation"] .card { background: color-mix(in srgb, var(--surface) var(--card-alpha), transparent); backdrop-filter: blur(var(--panel-blur)); }
 [data-theme="constellation"] article.prose { position: relative; padding: var(--space-5); background: color-mix(in srgb, var(--surface) var(--panel-alpha), transparent); backdrop-filter: blur(var(--panel-blur)); }
 [data-theme="constellation"] article.prose::before { content: ""; position: absolute; inset: -8px; pointer-events: none; }
+@media (max-width: 40rem) { [data-theme="constellation"] article.prose { padding: var(--space-3); } }
 [data-theme="constellation"] :is(.card, article.prose)::before {
   transition: inset 160ms ease-out;
   background:

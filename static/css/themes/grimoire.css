@@ -101,10 +101,11 @@
 [data-theme="grimoire"] .wordmark { font-size: 2rem; }
 [data-theme="grimoire"] .nav a { position: relative; font-variant: small-caps; text-transform: lowercase; font-size: 1.15rem; letter-spacing: 0.08em; }
 [data-theme="grimoire"] .nav a[aria-current="page"] { color: var(--accent-2); }
+[data-theme="grimoire"] .nav a[aria-current="page"]:hover { color: var(--accent); }
 [data-theme="grimoire"] .nav a[aria-current="page"]::before,
 [data-theme="grimoire"] .nav a[aria-current="page"]::after { content: var(--mark-on); position: absolute; color: var(--accent); translate: 0 0.1em; /* · sits high; centre it on the small caps */ }
-[data-theme="grimoire"] .nav a[aria-current="page"]::before { right: calc(100% + 0.3em); }
-[data-theme="grimoire"] .nav a[aria-current="page"]::after { left: calc(100% + 0.3em); }
+[data-theme="grimoire"] .nav a[aria-current="page"]::before { translate: calc(-100% - 0.3em) 0.1em; }
+[data-theme="grimoire"] .nav a[aria-current="page"]::after { margin-left: 0.3em; }
 
 [data-theme="grimoire"] .card { background: var(--surface) padding-box; filter: var(--card-filter); transition: filter 200ms ease, translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 [data-theme="grimoire"][data-scheme="light"] .card:has(a.stretched:hover) { translate: 0 -3px; }
